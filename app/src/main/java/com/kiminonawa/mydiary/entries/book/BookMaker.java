@@ -238,17 +238,26 @@ public final class BookMaker {
         }
         float aspect = Math.max(0.6f, Math.min(1.8f, w / Math.max(1f, h)));
         float frame = 7 * geo.density;
+        float air = 16 * geo.density;
         float width = Math.min(geo.textWidth * 0.66f, 230 * geo.density);
         float height = width / aspect;
         int slots = slotsFor(height + frame * 2);
         //Not bigger than one page
         if (slots > geo.slotsPerPage) {
             slots = geo.slotsPerPage;
-            height = slots * geo.lineHeight - 16 * geo.density - frame * 2;
+            height = slots * geo.lineHeight - air - frame * 2;
             width = height * aspect;
         }
         if (slots > free()) {
-            newPage();
+            //A bit smaller so it fits in what is left of the page (instead of leaving the page almost empty)
+            float fitHeight = free() * geo.lineHeight - air - frame * 2;
+            if (fitHeight >= height * 0.6f && free() >= 4) {
+                height = fitHeight;
+                width = height * aspect;
+                slots = free();
+            } else {
+                newPage();
+            }
         }
         BookPage.Photo photo = new BookPage.Photo();
         photo.path = path;
@@ -274,15 +283,23 @@ public final class BookMaker {
         }
         int columns = paths.size() <= 4 ? 2 : 3;
         int rows = (paths.size() + columns - 1) / columns;
-        float gap = 6 * geo.density;
-        float cell = Math.min((geo.textWidth * 0.86f - gap * (columns - 1)) / columns, 110 * geo.density);
-        int slots = slotsFor(rows * cell + (rows - 1) * gap + 8 * geo.density);
+        float gap = BookPage.Gallery.gap(geo.density);
+        float air = 14 * geo.density;
+        float cell = Math.min((geo.textWidth * 0.97f - gap * (columns - 1)) / columns, 140 * geo.density);
+        int slots = slotsFor(rows * cell + (rows - 1) * gap);
         if (slots > geo.slotsPerPage) {
             slots = geo.slotsPerPage;
-            cell = (slots * geo.lineHeight - 24 * geo.density - (rows - 1) * gap) / rows;
+            cell = (slots * geo.lineHeight - air - (rows - 1) * gap) / rows;
         }
         if (slots > free()) {
-            newPage();
+            //Smaller photos so the gallery fits under the title, if they are not too small
+            float fitCell = (free() * geo.lineHeight - air - (rows - 1) * gap) / rows;
+            if (fitCell >= cell * 0.7f && free() >= 4) {
+                cell = fitCell;
+                slots = free();
+            } else {
+                newPage();
+            }
         }
         BookPage.Gallery gallery = new BookPage.Gallery();
         gallery.paths = paths;

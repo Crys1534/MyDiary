@@ -52,5 +52,10 @@ public class BookPage {
         public List<String> paths = new ArrayList<>();
         public int columns;
         public float cell;
+
+        //The space between the photos
+        public static float gap(float density) {
+            return 10 * density;
+        }
     }
 }

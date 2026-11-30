@@ -221,12 +221,12 @@ public class BookPageView extends View {
     }
 
     private void drawGallery(Canvas canvas, BookPage.Gallery gallery, float x, float d) {
-        float gap = 6 * d;
-        float border = 3 * d;
-        float top = geo.slotTop(gallery.slot) + 6 * d;
+        float gap = BookPage.Gallery.gap(d);
+        float border = 4 * d;
+        float top = geo.slotTop(gallery.slot) + 7 * d;
         for (int i = 0; i < gallery.paths.size(); i++) {
             int col = i % gallery.columns, row = i / gallery.columns;
-            float left = x + 8 * d + col * (gallery.cell + gap);
+            float left = x + 4 * d + col * (gallery.cell + gap);
             float y = top + row * (gallery.cell + gap);
             rect.set(left + d, y + 2 * d, left + gallery.cell + d, y + gallery.cell + 2 * d);
             canvas.drawRect(rect, frameShadow);

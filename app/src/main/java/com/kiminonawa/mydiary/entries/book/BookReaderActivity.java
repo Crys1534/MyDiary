@@ -62,6 +62,8 @@ public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity
     private int index;
     private long anchorEntry = -1;
     private boolean animating;
+    //Taps that came while a page was turning: + forward, - back
+    private int pending;
     private int pageWidth, pageHeight;
 
     private BookPageView leftView, rightView, flipA, flipB;
@@ -328,138 +330,241 @@ public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity
     }
 
     private void next() {
-        if (animating || pages == null) {
-            return;
-        }
-        if (landscape) {
-            if (index + 2 >= pages.size()) {
-                return;
-            }
-            animating = true;
-            Sfx.play(this, Sfx.Sound.PAGE_FLIP);
-            final int to = index + 2;
-            flipA.setPage(page(index + 1), BookPageView.SIDE_RIGHT);
-            flipA.setCurls(false, false);
-            flipA.setPivotX(0);
-            flipA.setPivotY(pageHeight / 2f);
-            flipA.setRotationY(0);
-            flipA.setVisibility(View.VISIBLE);
-            flipB.setPage(page(to), BookPageView.SIDE_LEFT);
-            flipB.setCurls(false, false);
-            flipB.setPivotX(pageWidth);
-            flipB.setPivotY(pageHeight / 2f);
-            flipB.setRotationY(90);
-            flipB.setVisibility(View.VISIBLE);
-            rightView.setPage(page(to + 1), BookPageView.SIDE_RIGHT);
-            rightView.setCurls(false, false);
-            flipA.animate().rotationY(-90).setDuration(380).setInterpolator(new AccelerateInterpolator(1.4f))
-                    .withEndAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            flipA.setVisibility(View.GONE);
-                            flipB.animate().rotationY(0).setDuration(380).setInterpolator(new DecelerateInterpolator(1.4f))
-                                    .withEndAction(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            index = to;
-                                            flipB.setVisibility(View.GONE);
-                                            animating = false;
-                                            refresh();
-                                        }
-                                    }).start();
-                        }
-                    }).start();
-        } else {
-            if (index + 1 >= pages.size()) {
-                return;
-            }
-            animating = true;
-            Sfx.play(this, Sfx.Sound.PAGE_SOFT);
-            final int to = index + 1;
-            underView.setPage(page(to), BookPageView.SIDE_LEFT);
-            underView.setCurls(to + 1 < pages.size(), true);
-            underView.setVisibility(View.VISIBLE);
-            pageView.setPivotX(0);
-            pageView.setPivotY(pageHeight / 2f);
-            pageView.animate().rotationY(-90).setDuration(460).setInterpolator(new AccelerateInterpolator(1.2f))
-                    .withEndAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            index = to;
-                            pageView.setRotationY(0);
-                            refresh();
-                            underView.setVisibility(View.GONE);
-                            animating = false;
-                        }
-                    }).start();
-        }
+        turn(1);
     }
 
     private void previous() {
-        if (animating || pages == null || index <= 0) {
+        turn(-1);
+    }
+
+    /**
+     * Taps while a page is turning are kept: the pages go on turning, one after the other (faster).
+     */
+    private void turn(int direction) {
+        if (pages == null) {
             return;
         }
-        animating = true;
-        if (landscape) {
-            Sfx.play(this, Sfx.Sound.PAGE_FLIP);
-            final int to = index - 2;
-            flipB.setPage(page(index), BookPageView.SIDE_LEFT);
-            flipB.setCurls(false, false);
-            flipB.setPivotX(pageWidth);
-            flipB.setPivotY(pageHeight / 2f);
-            flipB.setRotationY(0);
-            flipB.setVisibility(View.VISIBLE);
-            flipA.setPage(page(index - 1), BookPageView.SIDE_RIGHT);
-            flipA.setCurls(false, false);
-            flipA.setPivotX(0);
-            flipA.setPivotY(pageHeight / 2f);
-            flipA.setRotationY(-90);
-            flipA.setVisibility(View.VISIBLE);
-            leftView.setPage(page(to), BookPageView.SIDE_LEFT);
-            leftView.setCurls(false, false);
-            flipB.animate().rotationY(90).setDuration(380).setInterpolator(new AccelerateInterpolator(1.4f))
-                    .withEndAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            flipB.setVisibility(View.GONE);
-                            flipA.animate().rotationY(0).setDuration(380).setInterpolator(new DecelerateInterpolator(1.4f))
-                                    .withEndAction(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            index = to;
-                                            flipA.setVisibility(View.GONE);
-                                            animating = false;
-                                            refresh();
-                                        }
-                                    }).start();
-                        }
-                    }).start();
-        } else {
-            Sfx.play(this, Sfx.Sound.PAGE_SOFT);
-            final int to = index - 1;
-            flipView.setPage(page(to), BookPageView.SIDE_LEFT);
-            flipView.setCurls(true, to > 0);
-            flipView.setPivotX(0);
-            flipView.setPivotY(pageHeight / 2f);
-            flipView.setRotationY(-90);
-            flipView.setVisibility(View.VISIBLE);
-            flipView.animate().rotationY(0).setDuration(460).setInterpolator(new DecelerateInterpolator(1.2f))
-                    .withEndAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            index = to;
-                            refresh();
-                            flipView.setVisibility(View.GONE);
-                            animating = false;
-                        }
-                    }).start();
+        if (animating) {
+            pending = Math.max(-12, Math.min(12, pending + direction));
+            return;
         }
+        startTurn(direction);
+    }
+
+    private long entryOf(int i) {
+        BookPage p = page(i);
+        return p == null ? -1 : p.entryId;
+    }
+
+    /**
+     * The sheets that pass: a normal turn is one sheet; going to another entry, a few blank sheets pass
+     * fast before the last one (like going through a notebook with the thumb).
+     */
+    private static class Sheet {
+        BookPage front, back;
+        long half;
+    }
+
+    private Sheet[] sheets(BookPage front, BookPage back, boolean otherEntry, boolean fast) {
+        int extra = otherEntry ? (fast ? 1 : 3) : 0;
+        Sheet[] list = new Sheet[extra + 1];
+        long last = fast ? 170 : (otherEntry ? 430 : 380);
+        for (int k = 0; k <= extra; k++) {
+            Sheet sheet = new Sheet();
+            sheet.front = k == 0 ? front : null;
+            sheet.back = k == extra ? back : null;
+            sheet.half = k == extra ? last : 80;
+            list[k] = sheet;
+        }
+        return list;
+    }
+
+    private void startTurn(int direction) {
+        int total = pages.size();
+        boolean fast = pending != 0;
+        if (landscape) {
+            if (direction > 0 ? index + 2 >= total : index <= 0) {
+                pending = 0;
+                return;
+            }
+            final int to = index + 2 * direction;
+            boolean otherEntry;
+            Sheet[] list;
+            if (direction > 0) {
+                otherEntry = page(index + 1) != null && entryOf(index + 2) != entryOf(index + 1);
+                list = sheets(page(index + 1), page(to), otherEntry, fast);
+                rightView.setPage(page(to + 1), BookPageView.SIDE_RIGHT);
+                rightView.setCurls(false, false);
+            } else {
+                otherEntry = entryOf(index - 1) != entryOf(index);
+                list = sheets(page(index), page(index - 1), otherEntry, fast);
+                leftView.setPage(page(to), BookPageView.SIDE_LEFT);
+                leftView.setCurls(false, false);
+            }
+            animating = true;
+            Sfx.play(this, otherEntry && !fast ? Sfx.Sound.RUSTLE : Sfx.Sound.PAGE_FLIP);
+            turnLandscape(list, 0, direction, new Runnable() {
+                @Override
+                public void run() {
+                    finishTurn(to);
+                }
+            });
+        } else {
+            if (direction > 0 ? index + 1 >= total : index <= 0) {
+                pending = 0;
+                return;
+            }
+            final int to = index + direction;
+            boolean otherEntry = entryOf(to) != entryOf(index);
+            animating = true;
+            Sfx.play(this, otherEntry && !fast ? Sfx.Sound.RUSTLE : Sfx.Sound.PAGE_SOFT);
+            if (direction > 0) {
+                underView.setPage(page(to), BookPageView.SIDE_LEFT);
+                underView.setCurls(to + 1 < total, true);
+                underView.setVisibility(View.VISIBLE);
+                turnAway(otherEntry ? (fast ? 2 : 4) : 1, fast ? 200 : 460, new Runnable() {
+                    @Override
+                    public void run() {
+                        underView.setVisibility(View.GONE);
+                        finishTurn(to);
+                    }
+                });
+            } else {
+                turnBack(otherEntry ? (fast ? 2 : 4) : 1, page(to), fast ? 200 : 460, new Runnable() {
+                    @Override
+                    public void run() {
+                        flipView.setVisibility(View.GONE);
+                        finishTurn(to);
+                    }
+                });
+            }
+        }
+    }
+
+    private void finishTurn(int to) {
+        index = to;
+        animating = false;
+        refresh();
+        if (pending > 0) {
+            pending--;
+            startTurn(1);
+        } else if (pending < 0) {
+            pending++;
+            startTurn(-1);
+        }
+    }
+
+    /**
+     * Phone on its side: each sheet goes up from one page and comes down on the other one.
+     */
+    private void turnLandscape(final Sheet[] list, final int k, final int direction, final Runnable done) {
+        if (k >= list.length) {
+            done.run();
+            return;
+        }
+        final Sheet sheet = list[k];
+        //Forward: it goes up from the right page and comes down on the left; back: the other way
+        final BookPageView up = direction > 0 ? flipA : flipB;
+        final BookPageView down = direction > 0 ? flipB : flipA;
+        final BookPageView landing = direction > 0 ? leftView : rightView;
+        up.setPage(sheet.front, direction > 0 ? BookPageView.SIDE_RIGHT : BookPageView.SIDE_LEFT);
+        up.setCurls(false, false);
+        up.setPivotX(direction > 0 ? 0 : pageWidth);
+        up.setPivotY(pageHeight / 2f);
+        up.setRotationY(0);
+        up.setVisibility(View.VISIBLE);
+        down.setPage(sheet.back, direction > 0 ? BookPageView.SIDE_LEFT : BookPageView.SIDE_RIGHT);
+        down.setCurls(false, false);
+        down.setPivotX(direction > 0 ? pageWidth : 0);
+        down.setPivotY(pageHeight / 2f);
+        down.setRotationY(direction > 0 ? 90 : -90);
+        down.setVisibility(View.VISIBLE);
+        if (k > 0) {
+            //The sheet that passed before is now the page under it
+            landing.setPage(list[k - 1].back, direction > 0 ? BookPageView.SIDE_LEFT : BookPageView.SIDE_RIGHT);
+        }
+        up.animate().rotationY(direction > 0 ? -90 : 90).setDuration(sheet.half)
+                .setInterpolator(new AccelerateInterpolator(1.4f))
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        up.setVisibility(View.GONE);
+                        down.animate().rotationY(0).setDuration(sheet.half)
+                                .setInterpolator(new DecelerateInterpolator(1.4f))
+                                .withEndAction(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        landing.setPage(sheet.back, direction > 0
+                                                ? BookPageView.SIDE_LEFT : BookPageView.SIDE_RIGHT);
+                                        down.setVisibility(View.GONE);
+                                        turnLandscape(list, k + 1, direction, done);
+                                    }
+                                }).start();
+                    }
+                }).start();
+    }
+
+    /**
+     * Phone standing, forward: the page goes away around its left edge (and some blank sheets after it
+     * when the next page is another entry).
+     */
+    private void turnAway(final int sheets, final long duration, final Runnable done) {
+        if (sheets <= 0) {
+            done.run();
+            return;
+        }
+        pageView.setPivotX(0);
+        pageView.setPivotY(pageHeight / 2f);
+        pageView.setRotationY(0);
+        long time = sheets == 1 ? duration : 150;
+        pageView.animate().rotationY(-90).setDuration(time).setInterpolator(new AccelerateInterpolator(1.2f))
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        pageView.setRotationY(0);
+                        if (sheets > 1) {
+                            pageView.setPage(null, BookPageView.SIDE_LEFT);
+                            pageView.setCurls(false, false);
+                        }
+                        turnAway(sheets - 1, duration, done);
+                    }
+                }).start();
+    }
+
+    /**
+     * Phone standing, back: the page before comes back (with some blank sheets first when it is another entry).
+     */
+    private void turnBack(final int sheets, final BookPage target, final long duration, final Runnable done) {
+        if (sheets <= 0) {
+            done.run();
+            return;
+        }
+        boolean last = sheets == 1;
+        flipView.setPage(last ? target : null, BookPageView.SIDE_LEFT);
+        flipView.setCurls(false, false);
+        flipView.setPivotX(0);
+        flipView.setPivotY(pageHeight / 2f);
+        flipView.setRotationY(-90);
+        flipView.setVisibility(View.VISIBLE);
+        flipView.animate().rotationY(0).setDuration(last ? duration : 150)
+                .setInterpolator(new DecelerateInterpolator(1.2f))
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (sheets > 1) {
+                            pageView.setPage(null, BookPageView.SIDE_LEFT);
+                            pageView.setCurls(false, false);
+                        }
+                        turnBack(sheets - 1, target, duration, done);
+                    }
+                }).start();
     }
 
     private void jumpTo(int page) {
         if (animating || pages == null) {
             return;
         }
+        pending = 0;
         index = landscape ? page - page % 2 : page;
         refresh();
     }

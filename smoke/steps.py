@@ -2287,6 +2287,15 @@ def book_test():
     sleep(2)
     show("book_landscape_back")
     alive("book landscape turned")
+    # several quick taps: several pages
+    before = [x["text"] for x in nodes() if "page" in x["text"] or "p\u00e1gina" in x["text"]]
+    for _ in range(3):
+        adb("shell", "input", "tap", "450", "560")
+    sleep(5)
+    after = [x["text"] for x in nodes() if "page" in x["text"] or "p\u00e1gina" in x["text"]]
+    log("   book: quick taps: %s -> %s" % (before, after))
+    show("book_landscape_quick_taps")
+    alive("book quick taps")
     for _ in range(3):
         adb("emu", "rotate")
         sleep(1)
