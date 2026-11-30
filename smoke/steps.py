@@ -2368,7 +2368,10 @@ def real_notebook_test():
     close_keyboard()
     sleep(1)
     show("real_edit_bar", full=True)
-    if tap(rid="IV_diary_marker"):
+    # holding the highlighter: the selected text gets a color
+    mk = find(rid="IV_diary_marker")
+    if mk:
+        adb("shell", "input", "swipe", str(mk["cx"]), str(mk["cy"]), str(mk["cx"]), str(mk["cy"]), "900")
         sleep(1)
         show("real_marker_menu", full=True)
         tap(text="Yellow")
