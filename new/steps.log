@@ -1,0 +1,2665 @@
+== launch
+-- 01_launch
+   [TV_release_note_title] text='Release note' desc='' TextView click=False @540,900
+   [TV_release_note_text] text='**0.3.0.170424_1_A\n -Fix bug\n -Support simple photo function' desc='' TextView click=False @540,1150
+   [CTV_release_note_knew] text="Don't show again" desc='' CheckedTextView click=True @540,1419
+   [But_release_note_ok] text='Ok' desc='' Button click=True @539,1537
+-- 02_main
+   [TV_main_profile_username] text='Taki' desc='' TextView click=False @262,265
+   [TV_main_profile_count] text='1 diaries · 1 entries' desc='' TextView click=False @353,325
+   [RL_topic_view] text='' desc='緊急時以外かけちゃダメ！, 1' FrameLayout click=False @280,617
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,475
+   [TV_topic_title] text='緊急時以外かけちゃダメ！' desc='' TextView click=False @253,743
+   [TV_topic_count] text='1' desc='' TextView click=False @421,742
+   [RL_topic_view] text='' desc='DIARY, 1' FrameLayout click=False @799,617
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,475
+   [TV_topic_title] text='DIARY' desc='' TextView click=False @772,747
+   [TV_topic_count] text='1' desc='' TextView click=False @940,746
+   [RL_topic_view] text='' desc='禁止事項 Ver.5, 6' FrameLayout click=False @280,1032
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,890
+   [TV_topic_title] text='禁止事項 Ver.5' desc='' TextView click=False @253,1158
+   [TV_topic_count] text='6' desc='' TextView click=False @421,1157
+   [RL_topic_view] text='' desc='ゼッタイ禁止, 5' FrameLayout click=False @799,1032
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,890
+   [TV_topic_title] text='ゼッタイ禁止' desc='' TextView click=False @772,1158
+   [TV_topic_count] text='5' desc='' TextView click=False @940,1157
+== (skipped) search
+== (skipped) drag topics
+== relaunch
+== write an entry
+-- 03_new_diary
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,996
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,996
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Diary title' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,2033
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   tags box visible (must be False): False
+   NO PENCIL IN THE NEW ENTRY
+-- 04_title_tags_typed
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1788
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,2033
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+-- 05_text_typed
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1254
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,348
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,348
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,347
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,347
+   [IV_spinner] text='' desc='' ImageView click=False @830,347
+   [] text='' desc='' RelativeLayout click=False @540,1313
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,1313
+   [] text='hola mundo bonito' desc='' EditText click=True @540,443
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   EDIT BAR with keyboard: IV_diary_bold at y=2284 (screen height 2400, keyboard shown=True)
+   EDIT BAR with keyboard: IV_diary_plus at y=2284 (screen height 2400, keyboard shown=True)
+   EDIT BAR with keyboard: IV_diary_save at y=2284 (screen height 2400, keyboard shown=True)
+-- 06_word_selected
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,348
+   [] text='hola mundo bonito' desc='' EditText click=True @540,443
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   keyboard closed: True
+-- 07_word_selected_keyboard_closed
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1788
+   [] text='hola mundo bonito' desc='' EditText click=True @540,1883
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+-- 08_bold_done
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1788
+   [] text='hola mundo bonito' desc='' EditText click=True @540,1883
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+-- 09_italic_done
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1788
+   [] text='hola mundo bonito' desc='' EditText click=True @540,1883
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+-- 10_list_bullets_menu_done
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [] text='hola mundo bonito\n\ue004' desc='' EditText click=True @540,1911
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 11_lists_typed
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1254
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,348
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,348
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,347
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,347
+   [IV_spinner] text='' desc='' ImageView click=False @830,347
+   [] text='' desc='' RelativeLayout click=False @540,1313
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,1313
+   [] text='hola mundo bonito\n\ue004uno\n\ue004dos\nsin lista\n\ue005primero\n\ue005segundo\n\ue005ter' desc='' EditText click=True @540,691
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 12_lists_keyboard_closed
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,753
+   [TV_diary_cover_title] text='Prueba negrita' desc='' TextView click=False @540,850
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1467
+   [EDT_diary_title] text='Prueba negrita' desc='' EditText click=True @380,1605
+   [] text='hola mundo bonito\n\ue004uno\n\ue004dos\nsin lista\n\ue005primero\n\ue005segundo\n\ue005ter' desc='' EditText click=True @540,1948
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   APP ALIVE (pid 6494) after 'lists'
+   STEP FAILED: NameError("name 'plus' is not defined")
+== (skipped) open the entries
+== seed and scroll
+   seed: topics = [(1, 'ゼッタイ禁止', 2), (2, '禁止事項 Ver.5', 2), (3, 'DIARY', 1), (4, '緊急時以外かけちゃダメ！', 0)]
+   seed: second diary 'Otro diario' = topic 5
+   seed push: rc=0 err=''
+   seed: databases/ = total 56 | -rw-rw---- 1 u0_a192 u0_a192 49152 2026-11-30 21:11 mydiary.db | -rw-rw---- 1 u0_a192 u0_a192     0 2026-11-30 21:07 mydiary.db-journal
+   seed: 60 entries added to topic 3
+   seed photo: /sdcard/Android/data/com.kiminonawa.mydiary.fotos/files/diary/3/64/seedphoto0.png -> rc=0 smoke-out/new/seedphoto0.png: 1 file pushed, 0 skipped. 51.7 MB/s (5673 bytes in 0.000s)
+   seed photo: /sdcard/Android/data/com.kiminonawa.mydiary.fotos/files/diary/3/65/seedphoto1.png -> rc=0 smoke-out/new/seedphoto1.png: 1 file pushed, 0 skipped. 65.5 MB/s (5659 bytes in 0.000s)
+   seed photo: /sdcard/Android/data/com.kiminonawa.mydiary.fotos/files/diary/3/66/seedphoto2.png -> rc=0 smoke-out/new/seedphoto2.png: 1 file pushed, 0 skipped. 45.0 MB/s (5553 bytes in 0.000s)
+-- 13_after_seed_first_open
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [RL_release_note] text='' desc='' RelativeLayout click=False @540,1101
+   [TV_release_note_title] text='Release note' desc='' TextView click=False @540,900
+   [] text='' desc='' ScrollView click=False @540,1150
+   [TV_release_note_text] text='**0.3.0.170424_1_A\n -Fix bug\n -Support simple photo function' desc='' TextView click=False @540,1150
+   [] text='' desc='' RelativeLayout click=False @540,1495
+   [CTV_release_note_knew] text="Don't show again" desc='' CheckedTextView click=True @540,1419
+   [But_release_note_ok] text='Ok' desc='' Button click=True @539,1537
+-- 14_seed_entries_list
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [RL_entries_content] text='' desc='' RelativeLayout click=False @540,1306
+   [FastScroller_entries] text='' desc='' View click=False @540,1254
+   [RecyclerView_entries] text='' desc='' RecyclerView click=False @540,1254
+   [] text='' desc='' LinearLayout click=True @540,452
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,505
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,503
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,503
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,503
+   [] text='' desc='' LinearLayout click=False @545,503
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,530
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,503
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,444
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,444
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,444
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,553
+   [] text='' desc='' LinearLayout click=True @540,746
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,739
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,737
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,737
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,737
+   [] text='' desc='' LinearLayout click=False @545,737
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,705
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,764
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,737
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,678
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,678
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,678
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,787
+   [] text='' desc='' LinearLayout click=True @540,980
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,973
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,971
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,971
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,971
+   [] text='' desc='' LinearLayout click=False @545,971
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,939
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,998
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,971
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,912
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,912
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,912
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1021
+   [] text='' desc='' LinearLayout click=True @540,1273
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1156
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1326
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1324
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1324
+   [] text='' desc='' LinearLayout click=False @545,1324
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1292
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1351
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1324
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1265
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1265
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1265
+   [] text='' desc='' LinearLayout click=True @540,1626
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1509
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1679
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1677
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1677
+   [] text='' desc='' LinearLayout click=False @545,1677
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1645
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1704
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1677
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1618
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1618
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1618
+   [] text='' desc='' LinearLayout click=True @540,1979
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,1862
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,2032
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,2030
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,2030
+   [] text='' desc='' LinearLayout click=False @545,2030
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,1998
+   [TV_entries_item_title] text='Nota de prueba 58' desc='' TextView click=False @545,2057
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,2030
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1971
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1971
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1971
+   [] text='' desc='' LinearLayout click=True @540,2194
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,2194
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,2194
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,2194
+   [] text='' desc='' LinearLayout click=False @545,2194
+   [TV_entries_item_time] text='August 14' desc='' TextView click=False @356,2219
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,2194
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,2205
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,2205
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,2205
+   [entries_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [RL_entries_edit_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [IV_entries_menu] text='' desc='' ImageView click=False @57,2284
+   [IV_entries_edit] text='' desc='' ImageView click=True @186,2284
+   [IV_entries_photo] text='' desc='' ImageView click=True @315,2284
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='66 Entries' desc='' TextView click=False @950,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   APP ALIVE (pid 8182) after 'seed list'
+-- 15_seed_scrolled_handle
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,333
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,392
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,567
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,626
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,801
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,860
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1018
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1154
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1213
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1371
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1507
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1566
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,1724
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,1860
+   [TV_entries_item_title] text='Nota de prueba 58' desc='' TextView click=False @545,1919
+   [TV_entries_item_time] text='August 14' desc='' TextView click=False @356,2094
+   [TV_entries_item_title] text='Nota de prueba 57' desc='' TextView click=False @545,2153
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='66 Entries' desc='' TextView click=False @950,2284
+-- 16_seed_dragging_handle
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,530
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,705
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,764
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,939
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,998
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1156
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1292
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1351
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1509
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1645
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1704
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,1862
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,1998
+   [TV_entries_item_title] text='Nota de prueba 58' desc='' TextView click=False @545,2057
+   [TV_entries_item_time] text='August 14' desc='' TextView click=False @356,2219
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='66 Entries' desc='' TextView click=False @950,2284
+-- 17_seed_after_drag
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,530
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,705
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,764
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,939
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,998
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1156
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1292
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1351
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1509
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1645
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1704
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,1862
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,1998
+   [TV_entries_item_title] text='Nota de prueba 58' desc='' TextView click=False @545,2057
+   [TV_entries_item_time] text='August 14' desc='' TextView click=False @356,2219
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='66 Entries' desc='' TextView click=False @950,2284
+   APP ALIVE (pid 8182) after 'seed drag'
+== (skipped) today
+== (skipped) calendar month
+== (skipped) cover and crop
+== (skipped) move and copy
+== (skipped) global search
+== (skipped) hide today card
+== (skipped) settings
+== (skipped) backup
+== (skipped) backup content
+== (skipped) camera
+== cover-only photo and notebook sheet
+-- 18_coverphoto_new
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,996
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,996
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Diary title' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,2033
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   COVERPHOTO: cover button visible=True, cover height=1440
+-- 19_photo_sheet_portada
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [container] text='' desc='' FrameLayout click=False @540,1232
+   [coordinator] text='' desc='' ViewGroup click=False @540,1232
+   [touch_outside] text='' desc='' View click=True @540,1232
+   [design_bottom_sheet] text='' desc='' FrameLayout click=False @540,2211
+   [RL_diary_photo_dialog] text='' desc='' RelativeLayout click=False @540,2211
+   [] text='' desc='' ScrollView click=False @540,2211
+   [] text='' desc='' LinearLayout click=False @540,2169
+   [] text='' desc='' LinearLayout click=False @270,2169
+   [IV_diary_photo_add_a_photo] text='' desc='Camera' ImageView click=True @269,2148
+   [] text='Camera' desc='' TextView click=False @269,2232
+   [] text='' desc='' LinearLayout click=False @810,2169
+   [IV_diary_photo_select_a_photo] text='' desc='Photos' ImageView click=True @809,2148
+   [] text='Photos' desc='' TextView click=False @809,2232
+-- 20_photo_chooser_portada
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' ViewGroup click=False @540,1232
+   [bottom_sheet] text='' desc='' LinearLayout click=False @540,1232
+   [drag_bar] text='' desc='' ImageView click=False @540,175
+   [privacy_text] text='This app can only access the photos you select' desc='' TextView click=False @540,263
+   [] text='' desc='' FrameLayout click=False @540,1331
+   [fragment_container] text='' desc='' FrameLayout click=False @540,1331
+   [picker_tab_viewpager] text='' desc='' ViewPager click=False @540,1415
+   [] text='' desc='' RecyclerView click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [picker_tab_recyclerview] text='' desc='' GridView click=False @540,1415
+   [date_header_title] text='Recent' desc='' TextView click=False @540,566
+   [] text='' desc='Photo taken on Nov 30, 2026, 9:13:30\u202fPM' FrameLayout click=True @177,817
+   [] text='' desc='' CardView click=False @177,817
+   [] text='' desc='' FrameLayout click=False @177,817
+   [icon_thumbnail] text='' desc='' ImageView click=False @177,817
+   [overlay_gradient] text='' desc='' FrameLayout click=False @177,692
+   [icon_check] text='' desc='' ImageView click=False @47,687
+   [] text='' desc='' LinearLayout click=False @540,409
+   [toolbar] text='' desc='' ViewGroup click=False @540,409
+   [] text='' desc='Cancel' ImageButton click=True @73,408
+   [tab_layout] text='' desc='' HorizontalScrollView click=False @540,409
+   [] text='' desc='' LinearLayout click=False @540,409
+   [] text='' desc='Photos' LinearLayout click=False @403,409
+   [] text='Photos' desc='' TextView click=False @403,408
+   [] text='' desc='Albums' LinearLayout click=True @676,409
+   [] text='Albums' desc='' TextView click=False @676,408
+   [] text='' desc='' LinearLayoutCompat click=False @1027,408
+   [] text='' desc='More options' ImageView click=True @1027,408
+-- 21_photo_picker_portada
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' ViewGroup click=False @540,1232
+   [bottom_sheet] text='' desc='' LinearLayout click=False @540,1232
+   [drag_bar] text='' desc='' ImageView click=False @540,175
+   [privacy_text] text='This app can only access the photos you select' desc='' TextView click=False @540,263
+   [] text='' desc='' FrameLayout click=False @540,1331
+   [fragment_container] text='' desc='' FrameLayout click=False @540,1331
+   [picker_tab_viewpager] text='' desc='' ViewPager click=False @540,1415
+   [] text='' desc='' RecyclerView click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [picker_tab_recyclerview] text='' desc='' GridView click=False @540,1415
+   [date_header_title] text='Recent' desc='' TextView click=False @540,566
+   [] text='' desc='Photo taken on Nov 30, 2026, 9:13:30\u202fPM' FrameLayout click=True @177,817
+   [] text='' desc='' CardView click=False @177,817
+   [] text='' desc='' FrameLayout click=False @177,817
+   [icon_thumbnail] text='' desc='' ImageView click=False @177,817
+   [overlay_gradient] text='' desc='' FrameLayout click=False @177,692
+   [icon_check] text='' desc='' ImageView click=False @47,687
+   [] text='' desc='' LinearLayout click=False @540,409
+   [toolbar] text='' desc='' ViewGroup click=False @540,409
+   [] text='' desc='Cancel' ImageButton click=True @73,408
+   [tab_layout] text='' desc='' HorizontalScrollView click=False @540,409
+   [] text='' desc='' LinearLayout click=False @540,409
+   [] text='' desc='Photos' LinearLayout click=False @403,409
+   [] text='Photos' desc='' TextView click=False @403,408
+   [] text='' desc='Albums' LinearLayout click=True @676,409
+   [] text='Albums' desc='' TextView click=False @676,408
+   [] text='' desc='' LinearLayoutCompat click=False @1027,408
+   [] text='' desc='More options' ImageView click=True @1027,408
+   picker thumbnails: 1
+-- 22_photo_added_portada
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,996
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,996
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,996
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [IV_diary_cover_crop] text='' desc='' ImageView click=True @165,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Diary title' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,2033
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 23_coverphoto_chosen
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,996
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,996
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,996
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [IV_diary_cover_crop] text='' desc='' ImageView click=True @165,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Diary title' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,2033
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   COVERPHOTO: photos shown in the text after choosing the cover photo = 0 (must be 0)
+   COVERPHOTO: cover height now=1440
+-- 24_coverphoto_keyboard_title
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1254
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,348
+   [EDT_diary_title] text='Solo portada' desc='' EditText click=True @380,348
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,347
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,347
+   [IV_spinner] text='' desc='' ImageView click=False @830,347
+   [] text='' desc='' RelativeLayout click=False @540,1313
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,1313
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @540,1313
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   COVERPHOTO: keyboard shown=True, cover height with keyboard=-1 (before 1440)
+   COVERPHOTO: cover height after closing the keyboard=1440
+-- 25_coverphoto_keyboard_text
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1254
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,348
+   [EDT_diary_title] text='Solo portada' desc='' EditText click=True @380,348
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,347
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,347
+   [IV_spinner] text='' desc='' ImageView click=False @830,347
+   [] text='' desc='' RelativeLayout click=False @540,1313
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,1313
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=True @540,443
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   COVERPHOTO: keyboard shown=True, cover height while writing the text=-1
+-- 26_coverphoto_before_save
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,996
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [IV_diary_cover_crop] text='' desc='' ImageView click=True @165,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @540,1788
+   [EDT_diary_title] text='Solo portada' desc='' EditText click=True @380,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @830,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @830,1787
+   [IV_spinner] text='' desc='' ImageView click=False @830,1787
+   [] text='' desc='' RelativeLayout click=False @540,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @540,2033
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=True @540,1883
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   COVERPHOTO: cover height after closing the keyboard=1440
+-- 27_coverphoto_saved
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [TV_entries_item_time] text='November 30' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Solo portada' desc='' TextView click=False @545,530
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,705
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,764
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,939
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,998
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,1173
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,1232
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1390
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1526
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1585
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1743
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1879
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1938
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,2096
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,2219
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='67 Entries' desc='' TextView click=False @950,2284
+   COVERPHOTO DB entry: (67, 'Solo portada', '84aef88f-6a4b-46de-a244-1594a7c64840')
+   COVERPHOTO DB item: (1, '84aef88f-6a4b-46de-a244-1594a7c64840', 'o=1')
+   COVERPHOTO DB item: (0, 'texto escrito sobre la hoja de prueba', '')
+-- 28_coverphoto_entries
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [RL_entries_content] text='' desc='' RelativeLayout click=False @540,1306
+   [FastScroller_entries] text='' desc='' View click=False @540,1254
+   [RecyclerView_entries] text='' desc='' RecyclerView click=False @540,1254
+   [] text='' desc='' LinearLayout click=True @540,452
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,505
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,503
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,503
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,503
+   [] text='' desc='' LinearLayout click=False @545,503
+   [TV_entries_item_time] text='November 30' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Solo portada' desc='' TextView click=False @545,530
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,503
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,444
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,444
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,444
+   [] text='' desc='' LinearLayout click=True @540,746
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,739
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,737
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,737
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,737
+   [] text='' desc='' LinearLayout click=False @545,737
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,705
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,764
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,737
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,678
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,678
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,678
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,787
+   [] text='' desc='' LinearLayout click=True @540,980
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,973
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,971
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,971
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,971
+   [] text='' desc='' LinearLayout click=False @545,971
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,939
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,998
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,971
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,912
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,912
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,912
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1021
+   [] text='' desc='' LinearLayout click=True @540,1214
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1207
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1205
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1205
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,1205
+   [] text='' desc='' LinearLayout click=False @545,1205
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,1173
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,1232
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1205
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1146
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1146
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1146
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1255
+   [] text='' desc='' LinearLayout click=True @540,1507
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1390
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1560
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1558
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1558
+   [] text='' desc='' LinearLayout click=False @545,1558
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1526
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1585
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1558
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1499
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1499
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1499
+   [] text='' desc='' LinearLayout click=True @540,1860
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1743
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1913
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1911
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1911
+   [] text='' desc='' LinearLayout click=False @545,1911
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,1879
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,1938
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1911
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1852
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1852
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1852
+   [] text='' desc='' LinearLayout click=True @540,2134
+   [TV_entries_item_header] text='August' desc='' TextView click=False @539,2096
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,2194
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,2194
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,2194
+   [] text='' desc='' LinearLayout click=False @545,2194
+   [TV_entries_item_time] text='August 31   prueba' desc='' TextView click=False @427,2219
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,2194
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,2205
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,2205
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,2205
+   [entries_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [RL_entries_edit_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [IV_entries_menu] text='' desc='' ImageView click=False @57,2284
+   [IV_entries_edit] text='' desc='' ImageView click=True @186,2284
+   [IV_entries_photo] text='' desc='' ImageView click=True @315,2284
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='67 Entries' desc='' TextView click=False @950,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 29_coverphoto_viewer
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [] text='' desc='' View click=False @503,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=False @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,885
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='' desc='' RelativeLayout click=False @540,1900
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=False @540,1617
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @108,2284
+   [IV_diary_move] text='' desc='' ImageView click=True @324,2284
+   [IV_diary_book] text='' desc='Read as a notebook' ImageView click=True @540,2284
+   [IV_diary_pin] text='' desc='Pin or hide' ImageView click=True @756,2284
+   [IV_diary_delete] text='' desc='' ImageView click=True @972,2284
+   COVERPHOTO: photos shown in the text of the saved entry = 0 (must be 0), cover height=1440
+   APP ALIVE (pid 8789) after 'cover photo'
+-- 30_paper_settings_off
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [] text='' desc='' ScrollView click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [SP_setting_language] text='' desc='' Spinner click=True @540,142
+   [text1] text='System' desc='' CheckedTextView click=False @540,142
+   [] text='' desc='' View click=False @540,184
+   [] text='Sounds' desc='' TextView click=False @540,290
+   [] text='Soft notebook sounds: pages, pen, stamp… They follow the sil' desc='' TextView click=False @540,419
+   [SW_setting_sound] text='Diary sounds' desc='' Switch click=True @540,533
+   [] text='Volume' desc='' TextView click=False @540,623
+   [SB_setting_sound_volume] text='' desc='' SeekBar click=False @540,686
+   [SW_setting_vibration] text='Soft vibration when an entry is saved' desc='' Switch click=True @540,771
+   [] text='' desc='' View click=False @540,835
+   [] text='Notebook sheet' desc='' TextView click=False @539,941
+   [] text='See the text of your entries as if it were written on a shee' desc='' TextView click=False @540,1119
+   [SW_setting_paper] text='Use the notebook sheet' desc='' Switch click=True @540,1282
+   [FL_setting_paper_sample] text='' desc='' FrameLayout click=False @540,1547
+   [] text='Dear diary:\nToday was a calm day. I went out for a walk and ' desc='' EditText click=True @587,1547
+   [] text='' desc='' View click=False @540,1779
+   [] text='Letter of the entries' desc='' TextView click=False @539,1885
+   [] text='The letter your entries are written with (also in the notebo' desc='' TextView click=False @540,2014
+   [TV_setting_font] text='Normal of the phone' desc='' TextView click=True @540,2161
+   [] text='' desc='' View click=False @540,2258
+   [TV_setting_system_title] text='System' desc='' TextView click=True @539,2325
+-- 31_paper_settings_on
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [] text='' desc='' ScrollView click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [SP_setting_language] text='' desc='' Spinner click=True @540,142
+   [text1] text='System' desc='' CheckedTextView click=False @540,142
+   [] text='' desc='' View click=False @540,184
+   [] text='Sounds' desc='' TextView click=False @540,290
+   [] text='Soft notebook sounds: pages, pen, stamp… They follow the sil' desc='' TextView click=False @540,419
+   [SW_setting_sound] text='Diary sounds' desc='' Switch click=True @540,533
+   [] text='Volume' desc='' TextView click=False @540,623
+   [SB_setting_sound_volume] text='' desc='' SeekBar click=False @540,686
+   [SW_setting_vibration] text='Soft vibration when an entry is saved' desc='' Switch click=True @540,771
+   [] text='' desc='' View click=False @540,835
+   [] text='Notebook sheet' desc='' TextView click=False @539,941
+   [] text='See the text of your entries as if it were written on a shee' desc='' TextView click=False @540,1119
+   [SW_setting_paper] text='Use the notebook sheet' desc='' Switch click=True @540,1282
+   [FL_setting_paper_sample] text='' desc='' FrameLayout click=False @540,1547
+   [] text='Dear diary:\nToday was a calm day. I went out for a walk and ' desc='' EditText click=True @587,1547
+   [] text='' desc='' View click=False @540,1779
+   [] text='Letter of the entries' desc='' TextView click=False @539,1885
+   [] text='The letter your entries are written with (also in the notebo' desc='' TextView click=False @540,2014
+   [TV_setting_font] text='Normal of the phone' desc='' TextView click=True @540,2161
+   [] text='' desc='' View click=False @540,2258
+   [TV_setting_system_title] text='System' desc='' TextView click=True @539,2325
+   PAPER: switch checked=None
+-- 32_paper_viewer
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [] text='' desc='' View click=False @503,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=False @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,885
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='' desc='' RelativeLayout click=False @581,1900
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @581,1900
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=False @581,1617
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @108,2284
+   [IV_diary_move] text='' desc='' ImageView click=True @324,2284
+   [IV_diary_book] text='' desc='Read as a notebook' ImageView click=True @540,2284
+   [IV_diary_pin] text='' desc='Pin or hide' ImageView click=True @756,2284
+   [IV_diary_delete] text='' desc='' ImageView click=True @972,2284
+-- 33_paper_edit
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,191
+   [] text='' desc='' View click=False @436,191
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @724,191
+   [TV_diary_location] text='No Location' desc='' TextView click=True @847,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,885
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1502
+   [IV_diary_cover_crop] text='' desc='' ImageView click=True @165,1502
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1640
+   [EDT_diary_title] text='Solo portada' desc='' EditText click=True @433,1640
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1639
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1639
+   [IV_spinner] text='' desc='' ImageView click=False @848,1639
+   [] text='' desc='' RelativeLayout click=False @581,1959
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @581,1959
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=True @581,1807
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+-- 34_paper_edit_typing
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [activity_main] text='' desc='' RelativeLayout click=False @540,1168
+   [FL_main_header] text='' desc='' FrameLayout click=False @540,197
+   [IV_main_banner] text='' desc='' ImageView click=False @540,197
+   [] text='' desc='' View click=False @540,197
+   [LL_main_profile] text='' desc='' LinearLayout click=True @540,197
+   [] text='' desc='' LinearLayout click=False @278,288
+   [IV_main_profile_picture] text='' desc='' ImageView click=False @110,288
+   [] text='' desc='' LinearLayout click=False @363,288
+   [TV_main_profile_username] text='Taki' desc='' TextView click=False @262,265
+   [TV_main_profile_count] text='2 diaries · 67 entries' desc='' TextView click=False @363,325
+   [LL_main_today_wrap] text='' desc='' LinearLayout click=False @540,490
+   [LL_main_today] text='' desc='' LinearLayout click=True @540,506
+   [TV_main_today_title] text='A day like today' desc='' TextView click=False @540,480
+   [TV_main_today_subtitle] text='2 entries written on this day in other years' desc='' TextView click=False @540,537
+   [profile_shadow] text='' desc='' View click=False @540,400
+   [RecyclerView_topic] text='' desc='' GridView click=False @540,1409
+   [RL_topic_view] text='' desc='緊急時以外かけちゃダメ！, 1' FrameLayout click=False @280,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,754
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,749
+   [V_topic_tape] text='' desc='' View click=False @207,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,935
+   [TV_topic_title] text='緊急時以外かけちゃダメ！' desc='' TextView click=False @253,935
+   [TV_topic_count] text='1' desc='' TextView click=False @421,934
+   [V_topic_band] text='' desc='' View click=False @475,809
+   [RL_topic_view] text='' desc='DIARY, 67' FrameLayout click=False @799,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,754
+   [IV_topic_cover] text='' desc='' ImageView click=False @732,749
+   [V_topic_tape] text='' desc='' View click=False @726,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,939
+   [TV_topic_title] text='DIARY' desc='' TextView click=False @763,939
+   [TV_topic_count] text='67' desc='' TextView click=False @931,938
+   [V_topic_band] text='' desc='' View click=False @994,809
+   [RL_topic_view] text='' desc='禁止事項 Ver.5, 6' FrameLayout click=False @280,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,1164
+   [V_topic_tape] text='' desc='' View click=False @207,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1350
+   [TV_topic_title] text='禁止事項 Ver.5' desc='' TextView click=False @253,1350
+   [TV_topic_count] text='6' desc='' TextView click=False @421,1349
+   [V_topic_band] text='' desc='' View click=False @475,1224
+   [RL_topic_view] text='' desc='ゼッタイ禁止, 5' FrameLayout click=False @799,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @732,1164
+   [V_topic_tape] text='' desc='' View click=False @726,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,1350
+   [TV_topic_title] text='ゼッタイ禁止' desc='' TextView click=False @772,1350
+   [TV_topic_count] text='5' desc='' TextView click=False @940,1349
+   [V_topic_band] text='' desc='' View click=False @994,1224
+   [RL_topic_view] text='' desc='Otro diario, 0' FrameLayout click=False @280,1639
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1639
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1584
+   [IV_topic_icon] text='' desc='' ImageView click=False @213,1579
+   [V_topic_tape] text='' desc='' View click=False @207,1480
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1497
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1769
+   [TV_topic_title] text='Otro diario' desc='' TextView click=False @253,1769
+   [TV_topic_count] text='0' desc='' TextView click=False @421,1768
+   [V_topic_band] text='' desc='' View click=False @475,1639
+   [search_shadow] text='' desc='' View click=False @540,2228
+   [RL_main_bottom_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [EDT_main_topic_search] text='' desc='' EditText click=True @495,2284
+   [IV_main_setting] text='' desc='' ImageView click=True @1022,2284
+   APP ALIVE (pid 11046) after 'notebook sheet'
+-- 35_paper_new_entry
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,996
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,996
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1788
+   [EDT_diary_title] text='Diary title' desc='' EditText click=True @433,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1787
+   [IV_spinner] text='' desc='' ImageView click=False @848,1787
+   [] text='' desc='' RelativeLayout click=False @581,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2033
+   [TV_diary_item_content_hint] text='Write your diary here' desc='' TextView click=False @581,2033
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+== (skipped) new features: audio from phone, drag, link, paper, full screen
+== (skipped) dark mode
+== (skipped) notes features
+== (skipped) gallery
+== notebooks and shortcut
+-- 36_nb_main
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [activity_main] text='' desc='' RelativeLayout click=False @540,1168
+   [FL_main_header] text='' desc='' FrameLayout click=False @540,197
+   [IV_main_banner] text='' desc='' ImageView click=False @540,197
+   [] text='' desc='' View click=False @540,197
+   [LL_main_profile] text='' desc='' LinearLayout click=True @540,197
+   [] text='' desc='' LinearLayout click=False @278,288
+   [IV_main_profile_picture] text='' desc='' ImageView click=False @110,288
+   [] text='' desc='' LinearLayout click=False @363,288
+   [TV_main_profile_username] text='Taki' desc='' TextView click=False @262,265
+   [TV_main_profile_count] text='2 diaries · 67 entries' desc='' TextView click=False @363,325
+   [LL_main_today_wrap] text='' desc='' LinearLayout click=False @540,490
+   [LL_main_today] text='' desc='' LinearLayout click=True @540,506
+   [TV_main_today_title] text='A day like today' desc='' TextView click=False @540,480
+   [TV_main_today_subtitle] text='2 entries written on this day in other years' desc='' TextView click=False @540,537
+   [profile_shadow] text='' desc='' View click=False @540,400
+   [RecyclerView_topic] text='' desc='' GridView click=False @540,1409
+   [RL_topic_view] text='' desc='緊急時以外かけちゃダメ！, 1' FrameLayout click=False @280,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,754
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,749
+   [V_topic_tape] text='' desc='' View click=False @207,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,935
+   [TV_topic_title] text='緊急時以外かけちゃダメ！' desc='' TextView click=False @253,935
+   [TV_topic_count] text='1' desc='' TextView click=False @421,934
+   [V_topic_band] text='' desc='' View click=False @475,809
+   [RL_topic_view] text='' desc='DIARY, 67' FrameLayout click=False @799,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,754
+   [IV_topic_cover] text='' desc='' ImageView click=False @732,749
+   [V_topic_tape] text='' desc='' View click=False @726,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,939
+   [TV_topic_title] text='DIARY' desc='' TextView click=False @763,939
+   [TV_topic_count] text='67' desc='' TextView click=False @931,938
+   [V_topic_band] text='' desc='' View click=False @994,809
+   [RL_topic_view] text='' desc='禁止事項 Ver.5, 6' FrameLayout click=False @280,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,1164
+   [V_topic_tape] text='' desc='' View click=False @207,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1350
+   [TV_topic_title] text='禁止事項 Ver.5' desc='' TextView click=False @253,1350
+   [TV_topic_count] text='6' desc='' TextView click=False @421,1349
+   [V_topic_band] text='' desc='' View click=False @475,1224
+   [RL_topic_view] text='' desc='ゼッタイ禁止, 5' FrameLayout click=False @799,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @732,1164
+   [V_topic_tape] text='' desc='' View click=False @726,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,1350
+   [TV_topic_title] text='ゼッタイ禁止' desc='' TextView click=False @772,1350
+   [TV_topic_count] text='5' desc='' TextView click=False @940,1349
+   [V_topic_band] text='' desc='' View click=False @994,1224
+   [RL_topic_view] text='' desc='Otro diario, 0' FrameLayout click=False @280,1639
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1639
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1584
+   [IV_topic_icon] text='' desc='' ImageView click=False @213,1579
+   [V_topic_tape] text='' desc='' View click=False @207,1480
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1497
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1769
+   [TV_topic_title] text='Otro diario' desc='' TextView click=False @253,1769
+   [TV_topic_count] text='0' desc='' TextView click=False @421,1768
+   [V_topic_band] text='' desc='' View click=False @475,1639
+   [search_shadow] text='' desc='' View click=False @540,2228
+   [RL_main_bottom_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [EDT_main_topic_search] text='' desc='' EditText click=True @495,2284
+   [IV_main_setting] text='' desc='' ImageView click=True @1022,2284
+   nb: header count = '2 diaries · 67 entries'
+   nb: notebooks = ['緊急時以外かけちゃダメ！', 'DIARY', '禁止事項 Ver.5', 'ゼッタイ禁止', 'Otro diario']
+-- 37_nb_main_scrolled
+   [TV_main_profile_username] text='Taki' desc='' TextView click=False @262,265
+   [TV_main_profile_count] text='2 diaries · 67 entries' desc='' TextView click=False @363,325
+   [TV_main_today_title] text='A day like today' desc='' TextView click=False @540,480
+   [TV_main_today_subtitle] text='2 entries written on this day in other years' desc='' TextView click=False @540,537
+   [RL_topic_view] text='' desc='緊急時以外かけちゃダメ！, 1' FrameLayout click=False @280,809
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,667
+   [TV_topic_title] text='緊急時以外かけちゃダメ！' desc='' TextView click=False @253,935
+   [TV_topic_count] text='1' desc='' TextView click=False @421,934
+   [RL_topic_view] text='' desc='DIARY, 67' FrameLayout click=False @799,809
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,667
+   [TV_topic_title] text='DIARY' desc='' TextView click=False @763,939
+   [TV_topic_count] text='67' desc='' TextView click=False @931,938
+   [RL_topic_view] text='' desc='禁止事項 Ver.5, 6' FrameLayout click=False @280,1224
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1082
+   [TV_topic_title] text='禁止事項 Ver.5' desc='' TextView click=False @253,1350
+   [TV_topic_count] text='6' desc='' TextView click=False @421,1349
+   [RL_topic_view] text='' desc='ゼッタイ禁止, 5' FrameLayout click=False @799,1224
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,1082
+   [TV_topic_title] text='ゼッタイ禁止' desc='' TextView click=False @772,1350
+   [TV_topic_count] text='5' desc='' TextView click=False @940,1349
+   [RL_topic_view] text='' desc='Otro diario, 0' FrameLayout click=False @280,1639
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1497
+   [TV_topic_title] text='Otro diario' desc='' TextView click=False @253,1769
+   [TV_topic_count] text='0' desc='' TextView click=False @421,1768
+-- 38_nb_topic_menu
+   [title] text='Edit' desc='' TextView click=False @683,774
+   [title] text='Put inside another category…' desc='' TextView click=False @683,900
+   [title] text='Choose cover photo…' desc='' TextView click=False @683,1026
+   [title] text='Delete' desc='' TextView click=False @683,1152
+-- 39_nb_move_menu
+   [title] text='Move to another diary…' desc='' TextView click=False @511,1916
+   [title] text='Copy to a diary…' desc='' TextView click=False @511,2042
+   [title] text='Also show in other diaries…' desc='' TextView click=False @511,2168
+-- 40_nb_shortcut_dialog
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [parentPanel] text='' desc='' LinearLayoutCompat click=False @540,1232
+   [topPanel] text='' desc='' LinearLayout click=False @540,1087
+   [title_template] text='' desc='' LinearLayout click=False @540,1077
+   [alertTitle] text='Also show this entry in:' desc='' TextView click=False @540,1100
+   [titleDividerNoCustom] text='' desc='' View click=False @540,1146
+   [contentPanel] text='' desc='' FrameLayout click=False @540,1220
+   [select_dialog_listview] text='' desc='' ListView click=False @540,1220
+   [text1] text='Otro diario' desc='' CheckedTextView click=False @540,1220
+   [buttonPanel] text='' desc='' ScrollView click=False @540,1365
+   [] text='' desc='' LinearLayout click=False @540,1365
+   [button2] text='CANCEL' desc='' Button click=True @709,1365
+   [button1] text='OK' desc='' Button click=True @894,1365
+   nb: choices = ['Otro diario']
+-- 41_nb_shortcut_checked
+   [alertTitle] text='Also show this entry in:' desc='' TextView click=False @540,1100
+   [text1] text='Otro diario' desc='' CheckedTextView click=False @540,1220
+   [button2] text='CANCEL' desc='' Button click=True @709,1365
+   [button1] text='OK' desc='' Button click=True @894,1365
+-- 42_nb_shortcut_saved
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [] text='' desc='' View click=False @503,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=False @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,885
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='' desc='' RelativeLayout click=False @581,1900
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @581,1900
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=False @581,1617
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @108,2284
+   [IV_diary_move] text='' desc='' ImageView click=True @324,2284
+   [IV_diary_book] text='' desc='Read as a notebook' ImageView click=True @540,2284
+   [IV_diary_pin] text='' desc='Pin or hide' ImageView click=True @756,2284
+   [IV_diary_delete] text='' desc='' ImageView click=True @972,2284
+   APP ALIVE (pid 12612) after 'shortcut saved'
+   nb DB shortcuts: [(67, 'Otro diario')]
+-- 43_nb_main_after
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [activity_main] text='' desc='' RelativeLayout click=False @540,1168
+   [FL_main_header] text='' desc='' FrameLayout click=False @540,197
+   [IV_main_banner] text='' desc='' ImageView click=False @540,197
+   [] text='' desc='' View click=False @540,197
+   [LL_main_profile] text='' desc='' LinearLayout click=True @540,197
+   [] text='' desc='' LinearLayout click=False @278,288
+   [IV_main_profile_picture] text='' desc='' ImageView click=False @110,288
+   [] text='' desc='' LinearLayout click=False @363,288
+   [TV_main_profile_username] text='Taki' desc='' TextView click=False @262,265
+   [TV_main_profile_count] text='2 diaries · 67 entries' desc='' TextView click=False @363,325
+   [LL_main_today_wrap] text='' desc='' LinearLayout click=False @540,490
+   [LL_main_today] text='' desc='' LinearLayout click=True @540,506
+   [TV_main_today_title] text='A day like today' desc='' TextView click=False @540,480
+   [TV_main_today_subtitle] text='2 entries written on this day in other years' desc='' TextView click=False @540,537
+   [profile_shadow] text='' desc='' View click=False @540,400
+   [RecyclerView_topic] text='' desc='' GridView click=False @540,1409
+   [RL_topic_view] text='' desc='緊急時以外かけちゃダメ！, 1' FrameLayout click=False @280,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,754
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,749
+   [V_topic_tape] text='' desc='' View click=False @207,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,935
+   [TV_topic_title] text='緊急時以外かけちゃダメ！' desc='' TextView click=False @253,935
+   [TV_topic_count] text='1' desc='' TextView click=False @421,934
+   [V_topic_band] text='' desc='' View click=False @475,809
+   [RL_topic_view] text='' desc='DIARY, 67' FrameLayout click=False @799,809
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,809
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,754
+   [IV_topic_cover] text='' desc='' ImageView click=False @732,749
+   [V_topic_tape] text='' desc='' View click=False @726,650
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,667
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,939
+   [TV_topic_title] text='DIARY' desc='' TextView click=False @763,939
+   [TV_topic_count] text='67' desc='' TextView click=False @931,938
+   [V_topic_band] text='' desc='' View click=False @994,809
+   [RL_topic_view] text='' desc='禁止事項 Ver.5, 6' FrameLayout click=False @280,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @212,1164
+   [V_topic_tape] text='' desc='' View click=False @207,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1350
+   [TV_topic_title] text='禁止事項 Ver.5' desc='' TextView click=False @253,1350
+   [TV_topic_count] text='6' desc='' TextView click=False @421,1349
+   [V_topic_band] text='' desc='' View click=False @475,1224
+   [RL_topic_view] text='' desc='ゼッタイ禁止, 5' FrameLayout click=False @799,1224
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @799,1224
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @732,1169
+   [IV_topic_icon] text='' desc='' ImageView click=False @732,1164
+   [V_topic_tape] text='' desc='' View click=False @726,1065
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @935,1082
+   [LL_topic_label] text='' desc='' LinearLayout click=False @789,1350
+   [TV_topic_title] text='ゼッタイ禁止' desc='' TextView click=False @772,1350
+   [TV_topic_count] text='5' desc='' TextView click=False @940,1349
+   [V_topic_band] text='' desc='' View click=False @994,1224
+   [RL_topic_view] text='' desc='Otro diario, 1' FrameLayout click=False @280,1639
+   [FL_topic_notebook] text='' desc='' FrameLayout click=True @280,1639
+   [FL_topic_photo] text='' desc='' FrameLayout click=False @213,1584
+   [IV_topic_cover] text='' desc='' ImageView click=False @213,1579
+   [V_topic_tape] text='' desc='' View click=False @207,1480
+   [IV_topic_menu] text='' desc='Edit or delete' ImageView click=True @416,1497
+   [LL_topic_label] text='' desc='' LinearLayout click=False @270,1769
+   [TV_topic_title] text='Otro diario' desc='' TextView click=False @253,1769
+   [TV_topic_count] text='1' desc='' TextView click=False @421,1768
+   [V_topic_band] text='' desc='' View click=False @475,1639
+   [search_shadow] text='' desc='' View click=False @540,2228
+   [RL_main_bottom_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [EDT_main_topic_search] text='' desc='' EditText click=True @495,2284
+   [IV_main_setting] text='' desc='' ImageView click=True @1022,2284
+-- 44_nb_target_list
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='Otro diario' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [RL_entries_content] text='' desc='' RelativeLayout click=False @540,1306
+   [FastScroller_entries] text='' desc='' View click=False @540,1254
+   [RecyclerView_entries] text='' desc='' RecyclerView click=False @540,1254
+   [] text='' desc='' LinearLayout click=True @540,452
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,505
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,503
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,503
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,503
+   [] text='' desc='' LinearLayout click=False @545,503
+   [TV_entries_item_time] text='November 30' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='🔗 Solo portada' desc='' TextView click=False @545,530
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,503
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,444
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,444
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,444
+   [entries_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [RL_entries_edit_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [IV_entries_menu] text='' desc='' ImageView click=False @57,2284
+   [IV_entries_edit] text='' desc='' ImageView click=True @186,2284
+   [IV_entries_photo] text='' desc='' ImageView click=True @315,2284
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @725,2284
+   [TV_entries_count] text='1 Entry' desc='' TextView click=False @981,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 45_nb_target_viewer
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [] text='' desc='' View click=False @503,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=False @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Solo portada' desc='' TextView click=False @540,885
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='' desc='' RelativeLayout click=False @581,1900
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @581,1900
+   [] text='texto escrito sobre la hoja de prueba' desc='' EditText click=False @581,1617
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @108,2284
+   [IV_diary_move] text='' desc='' ImageView click=True @324,2284
+   [IV_diary_book] text='' desc='Read as a notebook' ImageView click=True @540,2284
+   [IV_diary_pin] text='' desc='Pin or hide' ImageView click=True @756,2284
+   [IV_diary_delete] text='' desc='' ImageView click=True @972,2284
+   APP ALIVE (pid 13287) after 'shortcut viewer'
+== real notebook
+-- 46_font_dialog
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [parentPanel] text='' desc='' LinearLayoutCompat click=False @540,1232
+   [topPanel] text='' desc='' LinearLayout click=False @540,239
+   [title_template] text='' desc='' LinearLayout click=False @540,229
+   [alertTitle] text='Letter of the entries' desc='' TextView click=False @540,252
+   [titleDividerNoCustom] text='' desc='' View click=False @540,298
+   [contentPanel] text='' desc='' FrameLayout click=False @540,1220
+   [select_dialog_listview] text='' desc='' ListView click=False @540,1220
+   [text1] text='Normal of the phone' desc='' CheckedTextView click=False @540,393
+   [text1] text='Kalam · by hand' desc='' CheckedTextView click=False @540,561
+   [text1] text='Caveat · by hand' desc='' CheckedTextView click=False @540,729
+   [text1] text='Patrick Hand · by hand' desc='' CheckedTextView click=False @540,897
+   [text1] text='Indie Flower · by hand' desc='' CheckedTextView click=False @540,1065
+   [text1] text='Shadows Into Light · by hand' desc='' CheckedTextView click=False @540,1233
+   [text1] text='Gloria Hallelujah · by hand' desc='' CheckedTextView click=False @540,1401
+   [text1] text='Dancing Script · cursive' desc='' CheckedTextView click=False @540,1569
+   [text1] text='Architects Daughter · by hand' desc='' CheckedTextView click=False @540,1737
+   [text1] text='Lora · like a book' desc='' CheckedTextView click=False @540,1905
+   [text1] text='Special Elite · typewriter' desc='' CheckedTextView click=False @540,2060
+   [buttonPanel] text='' desc='' ScrollView click=False @540,2213
+   [] text='' desc='' LinearLayout click=False @540,2213
+   [button2] text='CANCEL' desc='' Button click=True @877,2213
+-- 47_font_chosen
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [] text='' desc='' ScrollView click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [SB_setting_sound_volume] text='' desc='' SeekBar click=False @540,152
+   [SW_setting_vibration] text='Soft vibration when an entry is saved' desc='' Switch click=True @540,237
+   [] text='' desc='' View click=False @540,301
+   [] text='Notebook sheet' desc='' TextView click=False @539,407
+   [] text='See the text of your entries as if it were written on a shee' desc='' TextView click=False @540,585
+   [SW_setting_paper] text='Use the notebook sheet' desc='' Switch click=True @540,748
+   [FL_setting_paper_sample] text='' desc='' FrameLayout click=False @540,1013
+   [] text='Dear diary:\nToday was a calm day. I went out for a walk and ' desc='' EditText click=True @587,1013
+   [] text='' desc='' View click=False @540,1245
+   [] text='Letter of the entries' desc='' TextView click=False @539,1351
+   [] text='The letter your entries are written with (also in the notebo' desc='' TextView click=False @540,1480
+   [TV_setting_font] text='Patrick Hand · by hand' desc='' TextView click=True @540,1627
+   [] text='' desc='' View click=False @540,1724
+   [TV_setting_system_title] text='System' desc='' TextView click=True @539,1830
+   [] text='' desc='' LinearLayout click=False @540,1975
+   [] text='If your photo is gone after updating, click it to fix' desc='' TextView click=False @345,1975
+   [But_setting_fix_photo_17_dir] text='Fix photo' desc='' Button click=True @832,1975
+   [] text='' desc='' LinearLayout click=False @540,2190
+   [TV_setting_update_hint] text='Current version: build 113. See on GitHub if there is a newe' desc='' TextView click=False @345,2190
+   [But_setting_check_update] text='Check for updates' desc='' Button click=True @832,2190
+-- 48_real_edit_bar
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1788
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1787
+   [IV_spinner] text='' desc='' ImageView click=False @848,1787
+   [] text='' desc='' RelativeLayout click=False @581,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2033
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1972
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 49_real_marker_menu
+   [] text='' desc='' FrameLayout click=False @719,1854
+   [] text='' desc='' FrameLayout click=False @719,1854
+   [] text='' desc='' ListView click=False @719,1854
+   [] text='' desc='' LinearLayout click=False @719,1539
+   [content] text='' desc='' LinearLayout click=False @719,1539
+   [] text='' desc='' RelativeLayout click=False @719,1539
+   [title] text='██  Yellow' desc='' TextView click=False @719,1539
+   [] text='' desc='' LinearLayout click=False @719,1665
+   [content] text='' desc='' LinearLayout click=False @719,1665
+   [] text='' desc='' RelativeLayout click=False @719,1665
+   [title] text='██  Pink' desc='' TextView click=False @719,1665
+   [] text='' desc='' LinearLayout click=False @719,1791
+   [content] text='' desc='' LinearLayout click=False @719,1791
+   [] text='' desc='' RelativeLayout click=False @719,1791
+   [title] text='██  Green' desc='' TextView click=False @719,1791
+   [] text='' desc='' LinearLayout click=False @719,1917
+   [content] text='' desc='' LinearLayout click=False @719,1917
+   [] text='' desc='' RelativeLayout click=False @719,1917
+   [title] text='██  Blue' desc='' TextView click=False @719,1917
+   [] text='' desc='' LinearLayout click=False @719,2043
+   [content] text='' desc='' LinearLayout click=False @719,2043
+   [] text='' desc='' RelativeLayout click=False @719,2043
+   [title] text='██  Lilac' desc='' TextView click=False @719,2043
+   [] text='' desc='' LinearLayout click=False @719,2169
+   [content] text='' desc='' LinearLayout click=False @719,2169
+   [] text='' desc='' RelativeLayout click=False @719,2168
+   [title] text='Remove highlighter' desc='' TextView click=False @719,2168
+-- 50_real_highlighted
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1788
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1972
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+-- 51_ink_bar
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1788
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1787
+   [IV_spinner] text='' desc='' ImageView click=False @848,1787
+   [] text='' desc='' RelativeLayout click=False @581,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2033
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1972
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   [] text='' desc='' View click=False @540,1254
+   [] text='' desc='' LinearLayout click=False @540,2121
+   [] text='' desc='Yellow' View click=True @137,2121
+   [] text='' desc='Pink' View click=True @242,2121
+   [] text='' desc='Green' View click=True @347,2121
+   [] text='' desc='Blue' View click=True @452,2121
+   [] text='' desc='Lilac' View click=True @557,2121
+   [] text='' desc='Undo' ImageView click=True @675,2121
+   [] text='' desc='Eraser' ImageView click=True @785,2121
+   [] text='Done' desc='' TextView click=True @912,2121
+-- 52_ink_strokes
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1788
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1787
+   [IV_spinner] text='' desc='' ImageView click=False @848,1787
+   [] text='' desc='' RelativeLayout click=False @581,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2033
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1972
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   [] text='' desc='' View click=False @540,1254
+   [] text='' desc='' LinearLayout click=False @540,2121
+   [] text='' desc='Yellow' View click=True @137,2121
+   [] text='' desc='Pink' View click=True @242,2121
+   [] text='' desc='Green' View click=True @347,2121
+   [] text='' desc='Blue' View click=True @452,2121
+   [] text='' desc='Lilac' View click=True @557,2121
+   [] text='' desc='Undo' ImageView click=True @675,2121
+   [] text='' desc='Eraser' ImageView click=True @785,2121
+   [] text='Done' desc='' TextView click=True @912,2121
+-- 53_ink_done
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,996
+   [] text='' desc='' LinearLayout click=False @540,320
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,328
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,328
+   [] text='' desc='' View click=False @494,327
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,328
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,328
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,995
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,936
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1033
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1650
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1650
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1650
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1974
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1788
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1788
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1787
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1787
+   [IV_spinner] text='' desc='' ImageView click=False @848,1787
+   [] text='' desc='' RelativeLayout click=False @581,2033
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2033
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1972
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   APP ALIVE (pid 14576) after 'free highlighter'
+-- 54_real_postit
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,993
+   [] text='' desc='' LinearLayout click=False @540,317
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,323
+   [TV_diary_weather] text='sunny' desc='' TextView click=False @124,323
+   [] text='' desc='' View click=False @494,322
+   [IV_diary_location_name_icon] text='' desc='' ImageView click=False @840,323
+   [TV_diary_location] text='No Location' desc='' TextView click=True @963,323
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,990
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,931
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,1028
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1645
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1645
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1645
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1971
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1783
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1783
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1782
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1782
+   [IV_spinner] text='' desc='' ImageView click=False @848,1782
+   [] text='' desc='' RelativeLayout click=False @581,2037
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,2037
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1967
+   [] text='' desc='' FrameLayout click=False @581,2162
+   [] text='' desc='' LinearLayout click=False @722,2168
+   [] text='No olvidar el pastel' desc='' EditText click=True @725,2190
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 55_real_postit_side_color
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,795
+   [LL_diary_time_information] text='' desc='' LinearLayout click=True @540,594
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,535
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,632
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,1249
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1249
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1249
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1773
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,1387
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,1387
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,1386
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,1386
+   [IV_spinner] text='' desc='' ImageView click=False @848,1386
+   [] text='' desc='' RelativeLayout click=False @581,1839
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,1839
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,1571
+   [] text='' desc='' FrameLayout click=False @581,1866
+   [] text='' desc='' LinearLayout click=False @439,1866
+   [] text='No olvidar el pastel' desc='' EditText click=True @436,1800
+   [] text='' desc='' LinearLayout click=False @385,1899
+   [] text='' desc='Change color' View click=True @199,1907
+   [] text='Side' desc='' TextView click=True @315,1902
+   [] text='Move' desc='' TextView click=True @440,1896
+   [IV_diary_note_delete] text='' desc='Delete post-it' ImageView click=True @570,1891
+   [] text='' desc='' EditText click=True @581,2134
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   APP ALIVE (pid 14576) after 'post-it'
+-- 56_photo_sheet_real
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [container] text='' desc='' FrameLayout click=False @540,1232
+   [coordinator] text='' desc='' ViewGroup click=False @540,1232
+   [touch_outside] text='' desc='' View click=True @540,1232
+   [design_bottom_sheet] text='' desc='' FrameLayout click=False @540,2211
+   [RL_diary_photo_dialog] text='' desc='' RelativeLayout click=False @540,2211
+   [] text='' desc='' ScrollView click=False @540,2211
+   [] text='' desc='' LinearLayout click=False @540,2169
+   [] text='' desc='' LinearLayout click=False @135,2169
+   [IV_diary_photo_add_a_photo] text='' desc='Camera' ImageView click=True @134,2148
+   [] text='Camera' desc='' TextView click=False @134,2232
+   [] text='' desc='' LinearLayout click=False @405,2169
+   [IV_diary_photo_select_a_photo] text='' desc='Photos' ImageView click=True @404,2148
+   [] text='Photos' desc='' TextView click=False @404,2232
+   [] text='' desc='' LinearLayout click=False @675,2169
+   [IV_diary_photo_gallery] text='' desc='Gallery' ImageView click=True @674,2148
+   [] text='Gallery' desc='' TextView click=False @674,2232
+   [] text='' desc='' LinearLayout click=False @945,2169
+   [IV_diary_photo_select_a_video] text='' desc='Choose videos' ImageView click=True @944,2148
+   [] text='Videos' desc='' TextView click=False @945,2232
+-- 57_photo_chooser_real
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' ViewGroup click=False @540,1232
+   [bottom_sheet] text='' desc='' LinearLayout click=False @540,1232
+   [drag_bar] text='' desc='' ImageView click=False @540,175
+   [privacy_text] text='This app can only access the photos you select' desc='' TextView click=False @540,263
+   [] text='' desc='' FrameLayout click=False @540,1331
+   [fragment_container] text='' desc='' FrameLayout click=False @540,1331
+   [picker_tab_viewpager] text='' desc='' ViewPager click=False @540,1415
+   [] text='' desc='' RecyclerView click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [picker_tab_recyclerview] text='' desc='' GridView click=False @540,1415
+   [date_header_title] text='Recent' desc='' TextView click=False @540,566
+   [] text='' desc='Photo taken on Nov 30, 2026, 9:25:12\u202fPM' FrameLayout click=True @177,817
+   [] text='' desc='' CardView click=False @177,817
+   [] text='' desc='' FrameLayout click=False @177,817
+   [icon_thumbnail] text='' desc='' ImageView click=False @177,817
+   [overlay_gradient] text='' desc='' FrameLayout click=False @177,692
+   [icon_check] text='' desc='' ImageView click=False @47,687
+   [] text='' desc='' LinearLayout click=False @540,409
+   [toolbar] text='' desc='' ViewGroup click=False @540,409
+   [] text='' desc='Cancel' ImageButton click=True @73,408
+   [tab_layout] text='' desc='' HorizontalScrollView click=False @540,409
+   [] text='' desc='' LinearLayout click=False @540,409
+   [] text='' desc='Photos' LinearLayout click=False @403,409
+   [] text='Photos' desc='' TextView click=False @403,408
+   [] text='' desc='Albums' LinearLayout click=True @676,409
+   [] text='Albums' desc='' TextView click=False @676,408
+   [] text='' desc='' LinearLayoutCompat click=False @1027,408
+   [] text='' desc='More options' ImageView click=True @1027,408
+-- 58_photo_picker_real
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' ViewGroup click=False @540,1232
+   [bottom_sheet] text='' desc='' LinearLayout click=False @540,1232
+   [drag_bar] text='' desc='' ImageView click=False @540,175
+   [privacy_text] text='This app can only access the photos you select' desc='' TextView click=False @540,263
+   [] text='' desc='' FrameLayout click=False @540,1331
+   [fragment_container] text='' desc='' FrameLayout click=False @540,1331
+   [picker_tab_viewpager] text='' desc='' ViewPager click=False @540,1415
+   [] text='' desc='' RecyclerView click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [] text='' desc='' FrameLayout click=False @540,1415
+   [picker_tab_recyclerview] text='' desc='' GridView click=False @540,1415
+   [date_header_title] text='Recent' desc='' TextView click=False @540,566
+   [] text='' desc='Photo taken on Nov 30, 2026, 9:25:12\u202fPM' FrameLayout click=True @177,817
+   [] text='' desc='' CardView click=False @177,817
+   [] text='' desc='' FrameLayout click=False @177,817
+   [icon_thumbnail] text='' desc='' ImageView click=False @177,817
+   [overlay_gradient] text='' desc='' FrameLayout click=False @177,692
+   [icon_check] text='' desc='' ImageView click=False @47,687
+   [] text='' desc='' LinearLayout click=False @540,409
+   [toolbar] text='' desc='' ViewGroup click=False @540,409
+   [] text='' desc='Cancel' ImageButton click=True @73,408
+   [tab_layout] text='' desc='' HorizontalScrollView click=False @540,409
+   [] text='' desc='' LinearLayout click=False @540,409
+   [] text='' desc='Photos' LinearLayout click=False @403,409
+   [] text='Photos' desc='' TextView click=False @403,408
+   [] text='' desc='Albums' LinearLayout click=True @676,409
+   [] text='Albums' desc='' TextView click=False @676,408
+   [] text='' desc='' LinearLayoutCompat click=False @1027,408
+   [] text='' desc='More options' ImageView click=True @1027,408
+   picker thumbnails: 1
+-- 59_photo_added_real
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1254
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,333
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,333
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,330
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,330
+   [IV_spinner] text='' desc='' ImageView click=False @848,330
+   [] text='' desc='' RelativeLayout click=False @581,1311
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,1311
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,515
+   [] text='' desc='' FrameLayout click=False @581,810
+   [] text='' desc='' LinearLayout click=False @439,810
+   [] text='No olvidar el pastel' desc='' EditText click=True @436,744
+   [] text='' desc='' LinearLayout click=False @385,843
+   [] text='' desc='Change color' View click=True @199,851
+   [] text='Side' desc='' TextView click=True @315,846
+   [] text='Move' desc='' TextView click=True @440,840
+   [IV_diary_note_delete] text='' desc='Delete post-it' ImageView click=True @570,835
+   [] text='' desc='' EditText click=True @581,1106
+   [] text='' desc='' LinearLayout click=False @581,1606
+   [] text='' desc='' RelativeLayout click=False @581,1606
+   [SDV_diary_new_photo] text='' desc='' ImageView click=False @581,1606
+   [IV_diary_photo_thumbnail] text='' desc='' ImageView click=True @163,1310
+   [IV_diary_photo_crop] text='' desc='' ImageView click=True @279,1310
+   [IV_diary_photo_place] text='' desc='Stick the photo' ImageView click=True @395,1310
+   [IV_diary_photo_delete] text='' desc='' ImageView click=True @1014,1294
+   [] text='' desc='' EditText click=True @581,2107
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+-- 60_real_place_dialog
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [parentPanel] text='' desc='' LinearLayoutCompat click=False @540,1232
+   [topPanel] text='' desc='' LinearLayout click=False @540,832
+   [title_template] text='' desc='' LinearLayout click=False @540,832
+   [alertTitle] text='Stick the photo' desc='' TextView click=False @540,855
+   [customPanel] text='' desc='' FrameLayout click=False @540,1209
+   [custom] text='' desc='' FrameLayout click=False @540,1209
+   [] text='' desc='' LinearLayout click=False @540,1209
+   [] text='Size' desc='' TextView click=False @540,959
+   [] text='' desc='' LinearLayout click=False @540,1062
+   [] text='Small' desc='' TextView click=True @254,1062
+   [] text='Medium' desc='' TextView click=True @532,1062
+   [] text='Big' desc='' TextView click=True @810,1062
+   [] text='Place' desc='' TextView click=False @540,1164
+   [] text='' desc='' LinearLayout click=False @540,1267
+   [] text='Left' desc='' TextView click=True @254,1267
+   [] text='Middle' desc='' TextView click=True @532,1267
+   [] text='Right' desc='' TextView click=True @810,1267
+   [] text='Stuck' desc='' TextView click=False @540,1369
+   [] text='' desc='' LinearLayout click=False @540,1472
+   [] text='Straight' desc='' TextView click=True @323,1472
+   [] text='A bit crooked' desc='' TextView click=True @740,1472
+   [buttonPanel] text='' desc='' ScrollView click=False @540,1609
+   [] text='' desc='' LinearLayout click=False @540,1609
+   [button1] text='OK' desc='' Button click=True @894,1609
+-- 61_real_place_chosen
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [parentPanel] text='' desc='' LinearLayoutCompat click=False @540,1232
+   [topPanel] text='' desc='' LinearLayout click=False @540,832
+   [title_template] text='' desc='' LinearLayout click=False @540,832
+   [alertTitle] text='Stick the photo' desc='' TextView click=False @540,855
+   [customPanel] text='' desc='' FrameLayout click=False @540,1209
+   [custom] text='' desc='' FrameLayout click=False @540,1209
+   [] text='' desc='' LinearLayout click=False @540,1209
+   [] text='Size' desc='' TextView click=False @540,959
+   [] text='' desc='' LinearLayout click=False @540,1062
+   [] text='Small' desc='' TextView click=True @254,1062
+   [] text='Medium' desc='' TextView click=True @532,1062
+   [] text='Big' desc='' TextView click=True @810,1062
+   [] text='Place' desc='' TextView click=False @540,1164
+   [] text='' desc='' LinearLayout click=False @540,1267
+   [] text='Left' desc='' TextView click=True @254,1267
+   [] text='Middle' desc='' TextView click=True @532,1267
+   [] text='Right' desc='' TextView click=True @810,1267
+   [] text='Stuck' desc='' TextView click=False @540,1369
+   [] text='' desc='' LinearLayout click=False @540,1472
+   [] text='Straight' desc='' TextView click=True @323,1472
+   [] text='A bit crooked' desc='' TextView click=True @740,1472
+   [buttonPanel] text='' desc='' ScrollView click=False @540,1609
+   [] text='' desc='' LinearLayout click=False @540,1609
+   [button1] text='OK' desc='' Button click=True @894,1609
+-- 62_real_photo_placed
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [] text='' desc='' RelativeLayout click=False @540,1306
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1254
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1254
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,434
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,434
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,434
+   [IV_diary_cover_photo] text='' desc='Choose a photo for the cover' ImageView click=True @65,527
+   [IV_diary_cover_crop] text='' desc='' ImageView click=True @165,527
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,527
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,527
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1412
+   [RL_diary_title_content] text='' desc='' LinearLayout click=False @581,665
+   [EDT_diary_title] text='Hoja real' desc='' EditText click=True @433,665
+   [RL_diary_weather] text='' desc='' RelativeLayout click=False @848,664
+   [SP_diary_weather] text='' desc='' Spinner click=True @848,664
+   [IV_spinner] text='' desc='' ImageView click=False @848,664
+   [] text='' desc='' RelativeLayout click=False @581,1471
+   [LL_diary_item_content] text='' desc='' LinearLayout click=True @581,1471
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=True @581,849
+   [] text='' desc='' FrameLayout click=False @581,1144
+   [] text='' desc='' LinearLayout click=False @439,1144
+   [] text='No olvidar el pastel' desc='' EditText click=True @436,1078
+   [] text='' desc='' LinearLayout click=False @385,1177
+   [] text='' desc='Change color' View click=True @199,1185
+   [] text='Side' desc='' TextView click=True @315,1180
+   [] text='Move' desc='' TextView click=True @440,1174
+   [IV_diary_note_delete] text='' desc='Delete post-it' ImageView click=True @570,1169
+   [] text='' desc='' EditText click=True @581,1440
+   [] text='' desc='' LinearLayout click=False @581,1767
+   [] text='' desc='' RelativeLayout click=False @581,1767
+   [IV_diary_photo_thumbnail] text='' desc='' ImageView click=True @163,1644
+   [IV_diary_photo_crop] text='' desc='' ImageView click=True @279,1644
+   [IV_diary_photo_place] text='' desc='Stick the photo' ImageView click=True @395,1644
+   [SDV_diary_new_photo] text='' desc='' ImageView click=False @819,1767
+   [IV_diary_photo_delete] text='' desc='' ImageView click=True @1014,1628
+   [] text='' desc='' EditText click=True @581,2094
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @77,2284
+   [IV_diary_bold] text='' desc='' ImageView click=True @231,2284
+   [IV_diary_italic] text='' desc='' ImageView click=True @385,2284
+   [IV_diary_marker] text='' desc='Highlighter' ImageView click=True @539,2284
+   [IV_diary_list] text='' desc='' ImageView click=True @693,2284
+   [IV_diary_plus] text='' desc='More to add' ImageView click=True @847,2284
+   [IV_diary_save] text='' desc='' ImageView click=True @1002,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   APP ALIVE (pid 14576) after 'photo placed'
+-- 63_real_saved
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1168
+   [] text='' desc='' FrameLayout click=False @540,1168
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1168
+   [content] text='' desc='' FrameLayout click=False @540,1168
+   [] text='' desc='' RelativeLayout click=False @540,1168
+   [LL_diary_topbar_content] text='' desc='' LinearLayout click=False @540,138
+   [SG_diary_topbar] text='' desc='' RadioGroup click=False @540,171
+   [But_diary_topbar_entries] text='Entries' desc='' RadioButton click=True @270,171
+   [But_diary_topbar_calendar] text='Calendar' desc='' RadioButton click=True @539,171
+   [But_diary_topbar_diary] text='Diary' desc='' RadioButton click=True @808,171
+   [TV_diary_topbar_title] text='DIARY' desc='' TextView click=False @539,252
+   [CL_diary_content] text='' desc='' ScrollView click=False @540,1306
+   [ViewPager_diary_content] text='' desc='' ViewPager click=False @540,1306
+   [RL_entries_content] text='' desc='' RelativeLayout click=False @540,1306
+   [FastScroller_entries] text='' desc='' View click=False @540,1254
+   [RecyclerView_entries] text='' desc='' RecyclerView click=False @540,1254
+   [] text='' desc='' LinearLayout click=True @540,452
+   [TV_entries_item_header] text='November' desc='' TextView click=False @540,335
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,505
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,503
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,503
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,503
+   [] text='' desc='' LinearLayout click=False @545,503
+   [TV_entries_item_time] text='November 30' desc='' TextView click=False @384,471
+   [TV_entries_item_title] text='Hoja real' desc='' TextView click=False @545,530
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,503
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,444
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,444
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,444
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,553
+   [] text='' desc='' LinearLayout click=True @540,746
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,739
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,737
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,737
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,737
+   [] text='' desc='' LinearLayout click=False @545,737
+   [TV_entries_item_time] text='November 30' desc='' TextView click=False @384,705
+   [TV_entries_item_title] text='Solo portada' desc='' TextView click=False @545,764
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,737
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,678
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,678
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,678
+   [] text='' desc='' LinearLayout click=True @540,980
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,973
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,971
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,971
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,971
+   [] text='' desc='' LinearLayout click=False @545,971
+   [TV_entries_item_time] text='November 29' desc='' TextView click=False @384,939
+   [TV_entries_item_title] text='Foto del dia 1' desc='' TextView click=False @545,998
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,971
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,912
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,912
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,912
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1021
+   [] text='' desc='' LinearLayout click=True @540,1214
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1207
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1205
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1205
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,1205
+   [] text='' desc='' LinearLayout click=False @545,1205
+   [TV_entries_item_time] text='November 28   playa' desc='' TextView click=False @441,1173
+   [TV_entries_item_title] text='Foto del dia 2' desc='' TextView click=False @545,1232
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1205
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1146
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1146
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1146
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1255
+   [] text='' desc='' LinearLayout click=True @540,1448
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1441
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1439
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1439
+   [SDV_entries_item_thumbnail] text='' desc='' ImageView click=False @133,1439
+   [] text='' desc='' LinearLayout click=False @545,1439
+   [TV_entries_item_time] text='November 26' desc='' TextView click=False @384,1407
+   [TV_entries_item_title] text='Foto del dia 3' desc='' TextView click=False @545,1466
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1439
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1380
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1380
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1380
+   [IV_entries_item_attachment] text='' desc='' ImageView click=False @970,1489
+   [] text='' desc='' LinearLayout click=True @540,1741
+   [TV_entries_item_header] text='October' desc='' TextView click=False @539,1624
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,1794
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,1792
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,1792
+   [] text='' desc='' LinearLayout click=False @545,1792
+   [TV_entries_item_time] text='October 4' desc='' TextView click=False @353,1760
+   [TV_entries_item_title] text='Nota de prueba 60' desc='' TextView click=False @545,1819
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,1792
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,1733
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,1733
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,1733
+   [] text='' desc='' LinearLayout click=True @540,2075
+   [TV_entries_item_header] text='September' desc='' TextView click=False @539,1977
+   [RL_entries_item_content] text='' desc='' RelativeLayout click=False @540,2134
+   [LL_entries_item_day] text='' desc='' FrameLayout click=False @133,2134
+   [IV_entries_item_thumbnail_placeholder] text='' desc='' ImageView click=False @133,2134
+   [] text='' desc='' LinearLayout click=False @545,2134
+   [TV_entries_item_time] text='September 17' desc='' TextView click=False @389,2113
+   [TV_entries_item_title] text='Nota de prueba 59' desc='' TextView click=False @545,2172
+   [LL_entries_item_icon] text='' desc='' RelativeLayout click=False @933,2134
+   [LL_entries_item_status] text='' desc='' LinearLayout click=False @949,2086
+   [IV_entries_item_weather] text='' desc='' ImageView click=False @920,2086
+   [IV_entries_item_bookmark] text='' desc='' ImageView click=False @978,2086
+   [entries_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [RL_entries_edit_bar] text='' desc='' RelativeLayout click=False @540,2284
+   [IV_entries_menu] text='' desc='' ImageView click=False @57,2284
+   [IV_entries_edit] text='' desc='' ImageView click=True @186,2284
+   [IV_entries_photo] text='' desc='' ImageView click=True @315,2284
+   [IV_entries_book] text='' desc='Read as a notebook' ImageView click=True @444,2284
+   [TV_entries_tag] text='#' desc='' TextView click=True @694,2284
+   [TV_entries_count] text='68 Entries' desc='' TextView click=False @950,2284
+   [toolbar_shadow] text='' desc='' View click=False @540,282
+   real DB rows: [(0, '\ue010marcatextos\ue01f amarillo sobre esto', ''), (9, '{"t":"No olvidar el pastel","c":1,"a":0}', ''), (0, '', ''), (1, '78e7a932-4538-48dc-b7a2-9ec7527998c4', 'p=0,2,1'), (0, '', ''), (10, '{"s":[{"r":0,"c":0,"w":16,"p":[57,476,112,479,135,481,156,48', '')]
+-- 64_real_viewer
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' RelativeLayout click=False @540,1232
+   [ScrollView_diary_content] text='' desc='' ScrollView click=False @540,1180
+   [RL_diary_page] text='' desc='' RelativeLayout click=False @540,1180
+   [RL_diary_info] text='' desc='' RelativeLayout click=False @540,848
+   [SDV_diary_cover] text='' desc='' ImageView click=False @540,848
+   [V_diary_cover_overlay] text='' desc='' View click=False @540,848
+   [] text='' desc='' LinearLayout click=False @540,183
+   [IV_diary_weather] text='' desc='' ImageView click=False @47,191
+   [] text='' desc='' View click=False @503,191
+   [IV_diary_close_dialog] text='' desc='' ImageView click=True @1006,191
+   [LL_diary_time_information] text='' desc='' LinearLayout click=False @540,847
+   [TV_diary_date] text='November 30' desc='' TextView click=False @539,788
+   [TV_diary_cover_title] text='Hoja real' desc='' TextView click=False @539,885
+   [LL_diary_cover_tags] text='' desc='' LinearLayout click=False @1014,1502
+   [IV_diary_cover_tag_add] text='' desc='' ImageView click=True @1014,1502
+   [RL_diary_content] text='' desc='' LinearLayout click=False @540,1900
+   [] text='' desc='' RelativeLayout click=False @581,1906
+   [LL_diary_item_content] text='' desc='' LinearLayout click=False @581,1906
+   [] text='marcatextos amarillo sobre esto' desc='' EditText click=False @581,1620
+   [] text='' desc='' FrameLayout click=False @581,1829
+   [] text='' desc='' LinearLayout click=False @439,1829
+   [] text='No olvidar el pastel' desc='' EditText click=True @436,1763
+   [] text='' desc='' EditText click=False @581,2039
+   [] text='' desc='' LinearLayout click=False @581,2155
+   [] text='' desc='' RelativeLayout click=False @581,2160
+   [SDV_diary_new_photo] text='' desc='' ImageView click=True @819,2160
+   [diary_edit_bar_shadow] text='' desc='' View click=False @540,2228
+   [LL_diary_edit_bar] text='' desc='' LinearLayout click=False @540,2284
+   [IV_diary_photo] text='' desc='' ImageView click=True @108,2284
+   [IV_diary_move] text='' desc='' ImageView click=True @324,2284
+   [IV_diary_book] text='' desc='Read as a notebook' ImageView click=True @540,2284
+   [IV_diary_pin] text='' desc='Pin or hide' ImageView click=True @756,2284
+   [IV_diary_delete] text='' desc='' ImageView click=True @972,2284
+-- 65_real_book
+   [] text='' desc='' FrameLayout click=False @540,1264
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,201
+   [] text='' desc='Close the notebook' ImageButton click=True @74,201
+   [] text='' desc='' LinearLayout click=False @390,201
+   [] text='DIARY' desc='' TextView click=False @390,181
+   [] text='page 68 of 68' desc='' TextView click=False @390,225
+   [] text='Turn it to see 2 pages' desc='' TextView click=False @846,201
+   [] text='' desc='' FrameLayout click=False @540,1195
+   [] text='' desc='' View click=False @524,1196
+   [] text='' desc='' RecyclerView click=False @540,2226
+   [] text='' desc='page 58 of 68' LinearLayout click=True @2,2226
+   [] text='' desc='page 59 of 68' LinearLayout click=True @56,2226
+   [] text='' desc='' View click=False @56,2198
+   [] text='59' desc='' TextView click=False @56,2271
+   [] text='' desc='page 60 of 68' LinearLayout click=True @161,2226
+   [] text='' desc='' View click=False @161,2198
+   [] text='60' desc='' TextView click=False @161,2271
+   [] text='' desc='page 61 of 68' LinearLayout click=True @266,2226
+   [] text='' desc='' View click=False @266,2198
+   [] text='61' desc='' TextView click=False @266,2271
+   [] text='' desc='page 62 of 68' LinearLayout click=True @371,2226
+   [] text='' desc='' View click=False @371,2198
+   [] text='62' desc='' TextView click=False @371,2271
+   [] text='' desc='page 63 of 68' LinearLayout click=True @476,2226
+   [] text='' desc='' View click=False @476,2198
+   [] text='63' desc='' TextView click=False @476,2271
+   [] text='' desc='page 64 of 68' LinearLayout click=True @581,2226
+   [] text='' desc='' View click=False @581,2198
+   [] text='64' desc='' TextView click=False @581,2271
+   [] text='' desc='page 65 of 68' LinearLayout click=True @686,2226
+   [] text='' desc='' View click=False @686,2198
+   [] text='65' desc='' TextView click=False @686,2271
+   [] text='' desc='page 66 of 68' LinearLayout click=True @791,2226
+   [] text='' desc='' View click=False @791,2198
+   [] text='66' desc='' TextView click=False @791,2271
+   [] text='' desc='page 67 of 68' LinearLayout click=True @896,2226
+   [] text='' desc='' View click=False @896,2198
+   [] text='67' desc='' TextView click=False @896,2271
+   [] text='' desc='page 68 of 68' LinearLayout click=True @1001,2226
+   [] text='' desc='' View click=False @1001,2198
+   [] text='68' desc='' TextView click=False @1001,2271
+   APP ALIVE (pid 14576) after 'real book'
+-- 66_real_book_photo_big
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1200
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1200
+   [content] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [VP_diary_photo_detail] text='' desc='' ViewPager click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [zdv_photo_detail] text='' desc='' ImageView click=False @540,1200
+   [statusBarBackground] text='' desc='' View click=False @540,64
+   book photo tap: 22
+== book reader
+-- 67_book_portrait
+   [] text='' desc='' FrameLayout click=False @540,1264
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1232
+   [content] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' FrameLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,1232
+   [] text='' desc='' LinearLayout click=False @540,201
+   [] text='' desc='Close the notebook' ImageButton click=True @74,201
+   [] text='' desc='' LinearLayout click=False @390,201
+   [] text='DIARY' desc='' TextView click=False @390,181
+   [] text='page 68 of 68' desc='' TextView click=False @390,225
+   [] text='Turn it to see 2 pages' desc='' TextView click=False @846,201
+   [] text='' desc='' FrameLayout click=False @540,1195
+   [] text='' desc='' View click=False @524,1196
+   [] text='' desc='' RecyclerView click=False @540,2226
+   [] text='' desc='page 58 of 68' LinearLayout click=True @2,2226
+   [] text='' desc='page 59 of 68' LinearLayout click=True @56,2226
+   [] text='' desc='' View click=False @56,2198
+   [] text='59' desc='' TextView click=False @56,2271
+   [] text='' desc='page 60 of 68' LinearLayout click=True @161,2226
+   [] text='' desc='' View click=False @161,2198
+   [] text='60' desc='' TextView click=False @161,2271
+   [] text='' desc='page 61 of 68' LinearLayout click=True @266,2226
+   [] text='' desc='' View click=False @266,2198
+   [] text='61' desc='' TextView click=False @266,2271
+   [] text='' desc='page 62 of 68' LinearLayout click=True @371,2226
+   [] text='' desc='' View click=False @371,2198
+   [] text='62' desc='' TextView click=False @371,2271
+   [] text='' desc='page 63 of 68' LinearLayout click=True @476,2226
+   [] text='' desc='' View click=False @476,2198
+   [] text='63' desc='' TextView click=False @476,2271
+   [] text='' desc='page 64 of 68' LinearLayout click=True @581,2226
+   [] text='' desc='' View click=False @581,2198
+   [] text='64' desc='' TextView click=False @581,2271
+   [] text='' desc='page 65 of 68' LinearLayout click=True @686,2226
+   [] text='' desc='' View click=False @686,2198
+   [] text='65' desc='' TextView click=False @686,2271
+   [] text='' desc='page 66 of 68' LinearLayout click=True @791,2226
+   [] text='' desc='' View click=False @791,2198
+   [] text='66' desc='' TextView click=False @791,2271
+   [] text='' desc='page 67 of 68' LinearLayout click=True @896,2226
+   [] text='' desc='' View click=False @896,2198
+   [] text='67' desc='' TextView click=False @896,2271
+   [] text='' desc='page 68 of 68' LinearLayout click=True @1001,2226
+   [] text='' desc='' View click=False @1001,2198
+   [] text='68' desc='' TextView click=False @1001,2271
+   APP ALIVE (pid 16581) after 'book opened'
+-- 68_book_portrait_next
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1200
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1200
+   [content] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [VP_diary_photo_detail] text='' desc='' ViewPager click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [zdv_photo_detail] text='' desc='' ImageView click=False @540,1200
+   [statusBarBackground] text='' desc='' View click=False @540,64
+-- 69_book_portrait_next2
+   [immersive_cling_title] text='Viewing full screen' desc='' TextView click=False @540,360
+   [immersive_cling_description] text='To exit, swipe down from the top.' desc='' TextView click=False @540,500
+   [ok] text='Got it' desc='' Button click=True @859,655
+-- 70_book_portrait_back
+   APP ALIVE (pid 16581) after 'book pages turned'
+   book: emu rotate -> 'OK\n'
+   book: rotation lines: ['init=1080x2400 420dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2400 app=1080x2209 rng=1080x954-2272x2209', 'mCurrentRotation=ROTATION_0']
+-- 71_book_landscape
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1200
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1200
+   [content] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [VP_diary_photo_detail] text='' desc='' ViewPager click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [zdv_photo_detail] text='' desc='' ImageView click=False @540,1200
+   [statusBarBackground] text='' desc='' View click=False @540,64
+   APP ALIVE (pid 16581) after 'book landscape'
+-- 72_book_landscape_next
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' LinearLayout click=False @540,1200
+   [] text='' desc='' FrameLayout click=False @540,1200
+   [action_bar_root] text='' desc='' LinearLayout click=False @540,1200
+   [content] text='' desc='' FrameLayout click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [VP_diary_photo_detail] text='' desc='' ViewPager click=False @540,1200
+   [] text='' desc='' RelativeLayout click=False @540,1200
+   [zdv_photo_detail] text='' desc='' ImageView click=False @540,1200
+   [statusBarBackground] text='' desc='' View click=False @540,64
+-- 73_book_landscape_next2
+-- 74_book_landscape_back
+   [immersive_cling_title] text='Viewing full screen' desc='' TextView click=False @540,360
+   [immersive_cling_description] text='To exit, swipe down from the top.' desc='' TextView click=False @540,500
+   [ok] text='Got it' desc='' Button click=True @859,655
+   APP ALIVE (pid 16581) after 'book landscape turned'
+   book: quick taps: [] -> []
+-- 75_book_landscape_quick_taps
+   [immersive_cling_title] text='Viewing full screen' desc='' TextView click=False @540,360
+   [immersive_cling_description] text='To exit, swipe down from the top.' desc='' TextView click=False @540,500
+   [ok] text='Got it' desc='' Button click=True @859,655
+   APP ALIVE (pid 16581) after 'book quick taps'
+-- 76_book_rotated_back
+   [immersive_cling_title] text='Viewing full screen' desc='' TextView click=False @540,360
+   [immersive_cling_description] text='To exit, swipe down from the top.' desc='' TextView click=False @540,500
+   [ok] text='Got it' desc='' Button click=True @859,655
+== (skipped) folders, cover and banner
+== (skipped) esoteric theme
+== done

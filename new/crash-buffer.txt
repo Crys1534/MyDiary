@@ -1,0 +1,32 @@
+--------- beginning of crash
+11-30 21:17:40.129 E/AndroidRuntime(11635): FATAL EXCEPTION: main
+11-30 21:17:40.129 E/AndroidRuntime(11635): Process: com.android.camera2, PID: 11635
+11-30 21:17:40.129 E/AndroidRuntime(11635): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.android.camera2/com.android.camera.CaptureActivity}: java.lang.ArrayIndexOutOfBoundsException: length=0; index=0
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3782)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3922)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.os.Looper.loopOnce(Looper.java:205)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.os.Looper.loop(Looper.java:294)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+11-30 21:17:40.129 E/AndroidRuntime(11635): Caused by: java.lang.ArrayIndexOutOfBoundsException: length=0; index=0
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.ex.camera2.portability.AndroidCameraAgentImpl$AndroidCameraDeviceInfo.getCharacteristics(AndroidCameraAgentImpl.java:176)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.app.CameraController.getCharacteristics(CameraController.java:112)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.settings.CameraFacingSetting.<init>(CameraFacingSetting.java:54)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.captureintent.resource.ResourceConstructedImpl.create(ResourceConstructedImpl.java:79)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.captureintent.CaptureIntentModule.<init>(CaptureIntentModule.java:87)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.module.ModulesInfo$7.createModule(ModulesInfo.java:255)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.CameraActivity.setModuleFromModeIndex(CameraActivity.java:2526)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.CameraActivity.onCreateTasks(CameraActivity.java:1594)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at com.android.camera.util.QuickActivity.onCreate(QuickActivity.java:114)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.Activity.performCreate(Activity.java:8595)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.Activity.performCreate(Activity.java:8573)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3764)
+11-30 21:17:40.129 E/AndroidRuntime(11635): 	... 12 more

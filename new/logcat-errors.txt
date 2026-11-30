@@ -1,0 +1,300 @@
+11-30 21:19:37.579 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:19:37.585 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:19:38.304 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:19:38.359 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:19:40.586 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:19:50.350 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:19:50.350 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:19:50.350 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:19:55.696 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:19:55.696 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:19:55.696 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:01.983 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:01.983 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:01.983 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:08.966 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:08.966 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:08.966 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:16.763 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:16.763 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:16.763 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:23.350 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:23.350 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:23.350 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:33.528 E/HwDetectorWithState( 1777): a: 3
+11-30 21:20:33.535 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+11-30 21:20:36.577 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:20:36.703 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:20:37.284 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:20:41.887 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:20:44.366 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:44.366 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:44.367 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:49.686 E/FrameTracker(13287): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:20:49.745 E/FrameTracker(13287): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.kiminonawa.mydiary.fotos>
+11-30 21:20:57.419 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:20:57.419 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:20:57.419 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:20:57.423 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:20:58.200 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:20:58.533 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:21:00.425 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:21:09.832 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:21:09.832 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:21:09.832 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:21:18.054 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:21:18.054 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:21:18.054 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:21:28.932 E/HwDetectorWithState( 1777): a: 3
+11-30 21:21:29.165 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+11-30 21:21:32.127 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:21:32.250 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:21:33.321 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:21:37.280 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:21:39.889 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:21:39.889 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:21:39.890 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:21:45.115 E/FrameTracker(13814): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:21:50.462 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:21:50.462 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:21:50.462 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:21:55.733 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:21:55.733 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:21:55.733 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:21:55.737 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:21:56.076 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:21:56.133 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:21:58.738 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:22:11.626 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:22:11.626 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:22:11.626 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:22:15.367 E/GnssPsdsDownloader(  550): No Long-Term PSDS servers were specified in the GnssConfiguration
+11-30 21:22:19.432 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:22:19.432 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:22:19.433 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:22:24.114 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:24.298 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:26.815 E/IPCThreadState(  550): Binder transaction failure: 1047859/29189/-3
+11-30 21:22:27.040 E/HwDetectorWithState( 1777): a: 3
+11-30 21:22:27.153 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+11-30 21:22:28.397 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:22:29.996 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:30.101 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:33.413 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:22:37.955 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:22:37.955 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:22:37.958 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:22:43.240 E/FrameTracker(14325): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:22:43.360 E/FrameTracker(14325): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.kiminonawa.mydiary.fotos>
+11-30 21:22:46.707 E/HwDetectorWithState( 1777): a: 3
+11-30 21:22:46.855 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+11-30 21:22:49.703 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:49.823 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:22:51.060 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:22:54.852 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:22:57.604 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:22:57.604 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:22:57.604 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:23:02.661 E/FrameTracker(14576): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:23:02.721 E/FrameTracker(14576): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.kiminonawa.mydiary.fotos>
+11-30 21:23:08.210 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:23:08.210 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:23:08.211 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:23:08.213 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:23:08.950 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:23:09.029 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:23:11.214 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:23:20.949 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:23:20.949 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:23:20.950 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:23:26.334 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:23:26.334 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:23:26.334 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:23:36.791 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:23:36.791 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:23:36.791 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:23:42.310 E/FrameTracker(14576): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.kiminonawa.mydiary.fotos>
+11-30 21:24:03.976 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:03.976 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:03.976 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:10.672 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:10.672 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:10.672 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:21.424 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:21.424 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:21.424 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:29.864 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:29.864 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:29.864 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:36.619 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:36.619 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:36.619 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:37.529 E/d.configupdater(15484): Not starting debugger since process cannot load the jdwp agent.
+11-30 21:24:37.555 E/A       ( 1880): onError
+11-30 21:24:37.555 E/A       ( 1880): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.cd.g.a.f.e(PG:2)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+11-30 21:24:37.555 E/A       ( 1880): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+11-30 21:24:37.555 E/A       ( 1880): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+11-30 21:24:37.555 E/A       ( 1880): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 21:24:37.555 E/A       ( 1880): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 21:24:37.555 E/A       ( 1880): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+11-30 21:24:37.555 E/A       ( 1880): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+11-30 21:24:37.555 E/A       ( 1880): 	... 15 more
+11-30 21:24:37.555 E/A       ( 1880): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+11-30 21:24:37.555 E/A       ( 1880): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+11-30 21:24:37.555 E/A       ( 1880): 	... 12 more
+11-30 21:24:37.576 E/constellation( 5798): [api_verify_phone_operation] Failed to generate Client Signature
+11-30 21:24:37.576 E/constellation( 5798): acwp: Stored private key deleted
+11-30 21:24:37.576 E/constellation( 5798): 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:24:37.576 E/constellation( 5798): 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:24:37.576 E/constellation( 5798): 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+11-30 21:24:37.576 E/constellation( 5798): 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+11-30 21:24:37.576 E/constellation( 5798): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:24:37.576 E/constellation( 5798): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:24:37.576 E/constellation( 5798): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:24:37.576 E/constellation( 5798): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:24:37.576 E/constellation( 5798): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 21:24:37.576 E/constellation( 5798): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 21:24:37.576 E/constellation( 5798): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 21:24:37.576 E/constellation( 5798): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:24:37.576 E/constellation( 5798): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:24:40.971 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:40.971 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:40.971 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): InputConnectionWrapper.waitForInputConnectionFutureInternal():1530 Failed to get the input connection call's result.
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): java.util.concurrent.TimeoutException: Waited 500 milliseconds (plus 178768 nanoseconds delay) for muo@d8a32a4[status=PENDING, info=[task=[running=[RUNNING ON ICWrapper-1], huw@e1db80d]]]
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at mrp.get(PG:46)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvf.h(PG:1)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvf.w(PG:5)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at pgk.n(PG:6)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvo.z(PG:1)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvo.m(PG:1)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvo.p(PG:5)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at hvf.b(PG:14)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at dfg.onUpdateSelection(PG:5)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.inputmethodservice.InputMethodService$InputMethodSessionImpl.updateSelection(InputMethodService.java:1281)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.inputmethodservice.IInputMethodSessionWrapper.executeMessage(IInputMethodSessionWrapper.java:107)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.os.Looper.loopOnce(Looper.java:205)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.os.Looper.loop(Looper.java:294)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+11-30 21:24:44.912 E/InputConnectionWrapper( 1668): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+11-30 21:24:55.686 E/FrameTracker(14576): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.kiminonawa.mydiary.fotos>
+11-30 21:24:57.582 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:24:57.582 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:24:57.582 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:24:59.415 E/FrameTracker(14576): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:25:01.866 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:01.866 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:01.866 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:08.745 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:08.745 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:08.745 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:16.609 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:16.609 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:16.609 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:16.615 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:25:16.692 E/ChooserActions( 9535): android.intent.action.GET_CONTENT is not supported.
+11-30 21:25:17.631 E/WifiStaIfaceAidlImpl(  550): installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:25:29.326 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:29.326 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:29.327 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:39.940 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:39.940 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:39.940 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:45.232 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:45.232 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:45.232 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:25:56.135 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:25:56.135 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:25:56.135 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:03.008 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:03.008 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:03.009 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:07.253 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:07.253 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:07.253 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:11.527 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:11.527 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:11.528 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:18.420 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:18.420 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:18.420 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:25.460 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:25.460 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:25.460 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:35.582 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:35.582 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:35.583 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:44.355 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:44.355 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:44.355 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:44.358 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:26:44.710 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:26:44.860 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:26:47.359 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:26:53.335 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:26:53.335 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:26:53.335 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:26:53.339 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:26:53.689 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:26:53.955 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:26:56.340 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:00.041 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:00.076 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:03.201 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:03.274 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:03.405 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:06.589 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:09.756 E/HwDetectorWithState( 1777): a: 3
+11-30 21:27:09.947 E/BpTransactionCompletedListener(  425): Failed to transact (-32)
+11-30 21:27:12.759 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:12.851 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:14.167 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:18.126 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:20.740 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:27:20.741 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:27:20.741 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:27:26.067 E/FrameTracker(16581): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:27:31.315 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:27:31.315 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:27:31.315 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:27:31.318 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:27:32.058 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:32.099 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:34.319 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:44.132 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:27:44.132 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:27:44.133 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:27:49.484 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:27:49.484 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:27:49.484 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:27:49.488 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:27:49.658 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:49.807 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:52.489 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:27:58.462 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:181 pcm_prepare failed for nChannels=2 sampleRateHz=48000 period_count=4 period_size=544 isOut=1 with cannot prepare channel: I/O error (-1)
+11-30 21:27:58.462 E/android.hardware.audio@7.1-impl.ranchu(  364): pcmOpen:184 failure: nullptr
+11-30 21:27:58.462 E/android.hardware.audio@7.1-impl.ranchu(  364): create:239 failure: nullptr
+11-30 21:27:58.465 E/Transition(  550): Trying to add a ready-group twice: Display{#0 state=ON size=1080x2400 ROTATION_0}
+11-30 21:27:58.722 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:27:58.958 E/OpenGLRenderer(  902): Unable to match the desired swap behavior.
+11-30 21:28:01.466 E/TaskPersister(  550): File error accessing recents directory (directory doesn't exist?).
+11-30 21:28:14.613 E/FrameTracker(16581): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
+11-30 21:28:20.537 E/IPCThreadState(  550): Process seems to be sending too many oneway calls.
+11-30 21:28:44.099 E/FrameTracker(16581): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.kiminonawa.mydiary.fotos>
