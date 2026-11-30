@@ -375,4 +375,13 @@
     <string name="topic_move_no_other">There is no other category to put it in</string>
     <string name="topic_inside_manage">Categories inside (%d)…</string>
     <string name="topic_inside_choose">Categories inside:</string>
+    <string name="book_open">Read as a notebook</string>
+    <string name="book_loading">Opening the notebook…</string>
+    <string name="book_empty">There are no entries to read here yet</string>
+    <string name="book_close">Close the notebook</string>
+    <string name="book_rotate">Turn it to see 2 pages</string>
+    <string name="book_pages_two">· pages %1$d–%2$d of %3$d</string>
+    <string name="book_page_one">page %1$d of %2$d</string>
+    <string name="book_video">Video</string>
+    <string name="book_audio">Voice note</string>
 </resources>

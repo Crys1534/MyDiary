@@ -72,6 +72,7 @@ public class EntriesFragment extends BaseDiaryFragment implements
         IV_entries_edit.setOnClickListener(this);
         IV_entries_photo = (ImageView) rootView.findViewById(R.id.IV_entries_photo);
         IV_entries_photo.setOnClickListener(this);
+        rootView.findViewById(R.id.IV_entries_book).setOnClickListener(this);
         TV_entries_tag = (TextView) rootView.findViewById(R.id.TV_entries_tag);
         TV_entries_tag.setOnClickListener(this);
         TV_entries_year = (TextView) rootView.findViewById(R.id.TV_entries_year);
@@ -330,6 +331,10 @@ public class EntriesFragment extends BaseDiaryFragment implements
                 break;
             case R.id.TV_entries_tag:
                 showTagFilterDialog();
+                break;
+            case R.id.IV_entries_book:
+                com.kiminonawa.mydiary.entries.book.BookReaderActivity.open(getActivity(), getTopicId(),
+                        getActivity().getIntent().getStringExtra("diaryTitle"), -1);
                 break;
             case R.id.IV_entries_photo:
                 Intent gotoPhotoOverviewIntent = new Intent(getActivity(), PhotoOverviewActivity.class);

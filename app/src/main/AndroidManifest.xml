@@ -79,6 +79,11 @@
             android:name=".memo.MemoActivity"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustPan" />
+        <!-- Read the entries like a notebook: two pages with the phone on its side -->
+        <activity
+            android:name=".entries.book.BookReaderActivity"
+            android:screenOrientation="fullSensor"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
         <activity
             android:name=".entries.video.VideoPlayerActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"

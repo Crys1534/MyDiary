@@ -2249,7 +2249,68 @@ def folders_art_test():
     log("   folders: Otro diario back on main = %s" % bool(find(text="Otro diario")))
 
 
+def book_test():
+    """Read the entries like a notebook: one page standing, two pages on its side, turning the pages."""
+    if not open_diary_topic():
+        return
+    if not tap(rid="IV_entries_book"):
+        log("   book: NO BOOK BUTTON")
+        show("book_no_button", full=True)
+        return
+    sleep(5)
+    show("book_portrait", full=True)
+    alive("book opened")
+    tap_xy(900, 1300)
+    sleep(2)
+    show("book_portrait_next", full=True)
+    tap_xy(900, 1300)
+    sleep(2)
+    show("book_portrait_next2")
+    tap_xy(150, 1300)
+    sleep(2)
+    show("book_portrait_back")
+    alive("book pages turned")
+    # on its side
+    log("   book: emu rotate -> %r" % adb("emu", "rotate"))
+    sleep(5)
+    size = adb("shell", "dumpsys", "window", "displays")
+    log("   book: rotation lines: %s" % [l.strip() for l in size.splitlines() if "mCurrentRotation" in l or "cur=" in l][:3])
+    show("book_landscape", full=True)
+    alive("book landscape")
+    tap_xy(1900, 560)
+    sleep(2)
+    show("book_landscape_next", full=True)
+    tap_xy(1900, 560)
+    sleep(2)
+    show("book_landscape_next2")
+    tap_xy(450, 560)
+    sleep(2)
+    show("book_landscape_back")
+    alive("book landscape turned")
+    for _ in range(3):
+        adb("emu", "rotate")
+        sleep(1)
+    sleep(4)
+    show("book_rotated_back")
+    key(4)
+    sleep(2)
+    # from an entry: the book opens on that entry
+    entry = find(rid="TV_entries_item_title")
+    if entry:
+        tap_xy(entry["cx"], entry["cy"])
+        sleep(3)
+        if tap(rid="IV_diary_book"):
+            sleep(5)
+            show("book_from_entry", full=True)
+            alive("book from entry")
+            key(4)
+            sleep(2)
+        else:
+            log("   book: no book button in the entry")
+
+
 step("notebooks and shortcut", notebooks_shortcut_test)
+step("book reader", book_test)
 step("folders, cover and banner", folders_art_test)
 step("esoteric theme", esoteric_test)
 log("== done")

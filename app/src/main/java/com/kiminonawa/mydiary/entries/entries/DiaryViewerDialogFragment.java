@@ -558,6 +558,11 @@ public class DiaryViewerDialogFragment extends DialogFragment implements View.On
             View pinButton = rootView.findViewById(R.id.IV_diary_pin);
             pinButton.setVisibility(View.VISIBLE);
             pinButton.setOnClickListener(this);
+            View bookButton = rootView.findViewById(R.id.IV_diary_book);
+            if (bookButton != null) {
+                bookButton.setVisibility(View.VISIBLE);
+                bookButton.setOnClickListener(this);
+            }
             IV_diary_save.setVisibility(View.GONE);
 
             IV_diary_photo.setImageResource(R.drawable.ic_photo_white_24dp);
@@ -787,6 +792,12 @@ public class DiaryViewerDialogFragment extends DialogFragment implements View.On
                 break;
             case R.id.IV_diary_pin:
                 showPinHideMenu(v);
+                break;
+            case R.id.IV_diary_book:
+                //This entry and the others of the diary, like a notebook
+                com.kiminonawa.mydiary.entries.book.BookReaderActivity.open(getActivity(),
+                        ((DiaryActivity) getActivity()).getTopicId(),
+                        getActivity().getIntent().getStringExtra("diaryTitle"), diaryId);
                 break;
             case R.id.IV_diary_delete:
                 DiaryDeleteDialogFragment diaryDeleteDialogFragment =

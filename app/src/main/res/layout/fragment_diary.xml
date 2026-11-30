@@ -106,6 +106,17 @@
             android:src="@drawable/ic_drive_file_move_white_24dp"
             android:visibility="gone" />
 
+        <!-- Only when reading an entry: read it (and the others) like a notebook -->
+        <ImageView
+            android:id="@+id/IV_diary_book"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/book_open"
+            android:scaleType="center"
+            android:src="@drawable/ic_book_open_white_24dp"
+            android:visibility="gone" />
+
         <!-- Only when reading an entry: pin it at the top / hide it -->
         <ImageView
             android:id="@+id/IV_diary_pin"
