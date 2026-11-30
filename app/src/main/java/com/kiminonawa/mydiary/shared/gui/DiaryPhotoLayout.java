@@ -23,7 +23,8 @@ public class DiaryPhotoLayout extends LinearLayout {
     private static final float PHOTO_ASPECT_RATIO = 4f / 3f;
 
     private SimpleDraweeView SDV_diary_new_photo;
-    private ImageView IV_diary_photo_delete, IV_diary_photo_thumbnail, IV_diary_photo_crop;
+    private ImageView IV_diary_photo_delete, IV_diary_photo_thumbnail, IV_diary_photo_crop, IV_diary_photo_place;
+    private com.kiminonawa.mydiary.entries.diary.area.PhotoArea.Placement place;
 
     public DiaryPhotoLayout(Activity activity) {
         super(activity);
@@ -33,6 +34,68 @@ public class DiaryPhotoLayout extends LinearLayout {
         IV_diary_photo_delete = (ImageView) v.findViewById(R.id.IV_diary_photo_delete);
         IV_diary_photo_thumbnail = (ImageView) v.findViewById(R.id.IV_diary_photo_thumbnail);
         IV_diary_photo_crop = (ImageView) v.findViewById(R.id.IV_diary_photo_crop);
+        IV_diary_photo_place = (ImageView) v.findViewById(R.id.IV_diary_photo_place);
+        //A crooked photo is a bit bigger than its place: its corners are not cut
+        setClipChildren(false);
+        if (getChildAt(0) instanceof android.view.ViewGroup) {
+            ((android.view.ViewGroup) getChildAt(0)).setClipChildren(false);
+        }
+    }
+
+    /**
+     * How the photo is stuck on the page: smaller, on one side, crooked, with a white border like a printed photo
+     * (null: the whole width, like before).
+     */
+    public void setPlacement(com.kiminonawa.mydiary.entries.diary.area.PhotoArea.Placement newPlace) {
+        place = newPlace;
+        if (getWidth() > 0) {
+            applyPlacement(getWidth());
+        } else {
+            post(new Runnable() {
+                @Override
+                public void run() {
+                    applyPlacement(getWidth() > 0 ? getWidth() : DiaryItemHelper.getVisibleWidth(getContext()));
+                }
+            });
+        }
+    }
+
+    private void applyPlacement(int width) {
+        float density = getResources().getDisplayMetrics().density;
+        android.widget.RelativeLayout.LayoutParams params =
+                (android.widget.RelativeLayout.LayoutParams) SDV_diary_new_photo.getLayoutParams();
+        if (place == null) {
+            params.width = android.widget.RelativeLayout.LayoutParams.MATCH_PARENT;
+            params.leftMargin = 0;
+            SDV_diary_new_photo.setPadding(0, 0, 0, 0);
+            SDV_diary_new_photo.setBackground(null);
+            SDV_diary_new_photo.setElevation(0);
+            SDV_diary_new_photo.setRotation(0);
+        } else {
+            int border = Math.round(6 * density);
+            int photoWidth = Math.round(width * place.widthFraction() - (place.size == 2 ? 16 * density : 0));
+            params.width = photoWidth;
+            params.leftMargin = Math.max(0, Math.round((width - photoWidth) * place.side / 2f));
+            SDV_diary_new_photo.setPadding(border, border, border, Math.round(border * 1.6f));
+            SDV_diary_new_photo.setBackgroundColor(0xFFFFFDF8);
+            SDV_diary_new_photo.setElevation(3 * density);
+            SDV_diary_new_photo.setRotation(place.degrees());
+        }
+        SDV_diary_new_photo.setLayoutParams(params);
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (place != null && w != oldw) {
+            final int width = w;
+            post(new Runnable() {
+                @Override
+                public void run() {
+                    applyPlacement(width);
+                }
+            });
+        }
     }
 
     /**
@@ -51,6 +114,7 @@ public class DiaryPhotoLayout extends LinearLayout {
         IV_diary_photo_delete.setTag(position);
         IV_diary_photo_thumbnail.setTag(position);
         IV_diary_photo_crop.setTag(position);
+        IV_diary_photo_place.setTag(position);
     }
 
     /**
@@ -65,6 +129,8 @@ public class DiaryPhotoLayout extends LinearLayout {
      */
     public void setCropOnClick(OnClickListener listener) {
         IV_diary_photo_crop.setOnClickListener(listener);
+        //The button of how it is stuck on the page goes to the same place
+        IV_diary_photo_place.setOnClickListener(listener);
     }
 
     public void setThumbnailSelected(boolean selected) {
@@ -85,7 +151,9 @@ public class DiaryPhotoLayout extends LinearLayout {
             IV_diary_photo_delete.setVisibility(VISIBLE);
             IV_diary_photo_thumbnail.setVisibility(VISIBLE);
             IV_diary_photo_crop.setVisibility(VISIBLE);
+            IV_diary_photo_place.setVisibility(VISIBLE);
         } else {
+            IV_diary_photo_place.setVisibility(GONE);
             IV_diary_photo_delete.setVisibility(GONE);
             IV_diary_photo_thumbnail.setVisibility(GONE);
             IV_diary_photo_crop.setVisibility(GONE);

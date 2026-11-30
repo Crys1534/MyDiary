@@ -95,13 +95,77 @@ public class EditorActions implements View.OnClickListener {
      * Shows the buttons of the editor bar (they are hidden when only reading) and listens to them.
      */
     public void bindBar(View rootView) {
-        int[] ids = {R.id.IV_diary_bold, R.id.IV_diary_italic, R.id.IV_diary_list,
-                R.id.IV_diary_checklist, R.id.IV_diary_audio, R.id.IV_diary_link, R.id.IV_diary_table};
+        barRoot = rootView;
+        //Checklist, audio, link and table are in the "+" button (the bar was too full)
+        int[] ids = {R.id.IV_diary_bold, R.id.IV_diary_italic, R.id.IV_diary_marker, R.id.IV_diary_list,
+                R.id.IV_diary_plus};
         for (int id : ids) {
             View button = rootView.findViewById(id);
             button.setVisibility(View.VISIBLE);
             button.setOnClickListener(this);
         }
+        int[] inPlus = {R.id.IV_diary_checklist, R.id.IV_diary_audio, R.id.IV_diary_link, R.id.IV_diary_table};
+        for (int id : inPlus) {
+            rootView.findViewById(id).setVisibility(View.GONE);
+        }
+    }
+
+    private View barRoot;
+
+    /**
+     * The "+" button: the things that are added less often.
+     */
+    private void showPlusMenu(View anchor) {
+        final Activity activity = host.getEditorActivity();
+        android.widget.PopupMenu menu = new android.widget.PopupMenu(activity, anchor);
+        menu.getMenu().add(0, R.id.IV_diary_checklist, 0, R.string.plus_checklist);
+        menu.getMenu().add(0, R.id.IV_diary_note_delete, 1, R.string.plus_note);
+        menu.getMenu().add(0, R.id.IV_diary_table, 2, R.string.plus_table);
+        menu.getMenu().add(0, R.id.IV_diary_link, 3, R.string.plus_link);
+        menu.getMenu().add(0, R.id.IV_diary_audio, 4, R.string.plus_audio);
+        menu.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(android.view.MenuItem item) {
+                if (item.getItemId() == R.id.IV_diary_note_delete) {
+                    Sfx.play(activity, Sfx.Sound.POP);
+                    diaryItemHelper.insertNoteAtFocus(host.getFocusView(), EditorActions.this, photoDrag);
+                    return true;
+                }
+                View hidden = barRoot == null ? null : barRoot.findViewById(item.getItemId());
+                if (hidden != null) {
+                    onClick(hidden);
+                }
+                return true;
+            }
+        });
+        menu.show();
+    }
+
+    /**
+     * The highlighter: pastel colors for the selected text.
+     */
+    private void showMarkerMenu(View anchor) {
+        final Activity activity = host.getEditorActivity();
+        android.widget.PopupMenu menu = new android.widget.PopupMenu(activity, anchor);
+        String[] names = activity.getResources().getStringArray(R.array.marker_colors);
+        for (int i = 0; i < names.length && i < RichText.HIGHLIGHT_COLORS.length; i++) {
+            android.text.SpannableString title = new android.text.SpannableString("\u2588\u2588  " + names[i]);
+            title.setSpan(new android.text.style.ForegroundColorSpan(RichText.HIGHLIGHT_COLORS[i] | 0xFF000000), 0, 2,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            menu.getMenu().add(0, i, i, title);
+        }
+        menu.getMenu().add(0, -1, names.length, R.string.marker_remove);
+        menu.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(android.view.MenuItem item) {
+                Sfx.play(activity, Sfx.Sound.PEN_TICK);
+                if (!diaryItemHelper.highlightAtFocus(host.getFocusView(), item.getItemId())) {
+                    Toast.makeText(activity, activity.getString(R.string.toast_format_select_text), Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            }
+        });
+        menu.show();
     }
 
     @Override
@@ -123,6 +187,23 @@ public class EditorActions implements View.OnClickListener {
             case R.id.IV_diary_list:
                 Sfx.play(activity, Sfx.Sound.PEN_TICK);
                 diaryItemHelper.showListMenu(activity, v, host.getFocusView());
+                break;
+            case R.id.IV_diary_marker:
+                showMarkerMenu(v);
+                break;
+            case R.id.IV_diary_plus:
+                Sfx.play(activity, Sfx.Sound.PEN_TICK);
+                showPlusMenu(v);
+                break;
+            case R.id.IV_diary_note_delete:
+                Sfx.play(activity, Sfx.Sound.CRUMPLE);
+                removeRow((int) v.getTag());
+                break;
+            case R.id.IV_diary_photo_place:
+                IDairyRow placed = diaryItemHelper.get((int) v.getTag());
+                if (placed instanceof DiaryPhoto) {
+                    PhotoPlaceDialog.show(activity, (DiaryPhoto) placed);
+                }
                 break;
             case R.id.IV_diary_checklist:
                 Sfx.play(activity, Sfx.Sound.CHECK);

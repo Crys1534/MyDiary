@@ -161,8 +161,11 @@ public final class BookMaker {
                         PhotoArea area = areaColumn >= 0 ? PhotoArea.parse(content.getString(areaColumn)) : PhotoArea.NONE;
                         //A photo that is only the cover of the entry is not part of what is written
                         if (!area.coverOnly && text.length() > 0) {
-                            addPhoto(folder + text, area.body);
+                            addPhoto(folder + text, area.body, area.place);
                         }
+                        break;
+                    case IDairyRow.TYPE_NOTE:
+                        addNote(text);
                         break;
                     case IDairyRow.TYPE_GALLERY:
                         List<String> inGallery = DiaryGallery.photosOf(text);
@@ -224,7 +227,40 @@ public final class BookMaker {
         return (int) Math.ceil((height + 16 * geo.density) / geo.lineHeight);
     }
 
-    private void addPhoto(String path, android.graphics.RectF area) {
+    private void addNote(String content) {
+        String value = com.kiminonawa.mydiary.entries.diary.item.DiaryNote.textOf(content).trim();
+        if (value.length() == 0) {
+            return;
+        }
+        float pad = 12 * geo.density;
+        float width = geo.textWidth * 0.62f;
+        android.text.TextPaint paint = new android.text.TextPaint(geo.titlePaint);
+        paint.setTextSize(geo.titlePaint.getTextSize() * 0.72f);
+        paint.setColor(com.kiminonawa.mydiary.entries.diary.item.DiaryNote.INK);
+        StaticLayout layout = new StaticLayout(value, paint, (int) (width - pad * 2),
+                Layout.Alignment.ALIGN_NORMAL, 1f, 0f, false);
+        float height = Math.max(width * 0.6f, layout.getHeight() + pad * 2 + 6 * geo.density);
+        int slots = slotsFor(height);
+        if (slots > geo.slotsPerPage) {
+            slots = geo.slotsPerPage;
+            height = slots * geo.lineHeight - 16 * geo.density;
+        }
+        if (slots > free()) {
+            newPage();
+        }
+        BookPage.Note note = new BookPage.Note();
+        note.layout = layout;
+        note.color = com.kiminonawa.mydiary.entries.diary.item.DiaryNote.colorOf(content);
+        note.side = com.kiminonawa.mydiary.entries.diary.item.DiaryNote.sideOf(content);
+        note.width = width;
+        note.height = height;
+        note.slot = slot;
+        note.slots = slots;
+        page.pieces.add(note);
+        slot += slots;
+    }
+
+    private void addPhoto(String path, android.graphics.RectF area, PhotoArea.Placement place) {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(path, bounds);
@@ -240,6 +276,10 @@ public final class BookMaker {
         float frame = 7 * geo.density;
         float air = 16 * geo.density;
         float width = Math.min(geo.textWidth * 0.66f, 230 * geo.density);
+        if (place != null) {
+            //As it was stuck in the entry: its size
+            width = geo.textWidth * Math.min(0.92f, place.widthFraction()) - frame * 2;
+        }
         float height = width / aspect;
         int slots = slotsFor(height + frame * 2);
         //Not bigger than one page
@@ -266,6 +306,11 @@ public final class BookMaker {
         photo.height = height;
         photo.tilt = (photoCount % 2 == 0) ? -2.5f : 2f;
         photo.offsetX = (photoCount % 2 == 0) ? 10 * geo.density : geo.textWidth - width - frame * 2 - 10 * geo.density;
+        if (place != null) {
+            //Its side and how crooked it is, as in the entry
+            photo.tilt = place.degrees();
+            photo.offsetX = Math.max(0, (geo.textWidth - width - frame * 2) * place.side / 2f);
+        }
         photoCount++;
         photo.slot = slot;
         photo.slots = slots;

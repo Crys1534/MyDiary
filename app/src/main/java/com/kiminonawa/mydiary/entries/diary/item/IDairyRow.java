@@ -23,6 +23,8 @@ public interface IDairyRow {
     int TYPE_TABLE = 7;
     //Several photos together in a design (2x2, 3x2, one big and two small); the content is JSON (see DiaryGallery)
     int TYPE_GALLERY = 8;
+    //A post-it stuck on the page: JSON {"t":"the text","c":color 0..4,"a":0 left / 1 center / 2 right} (see DiaryNote)
+    int TYPE_NOTE = 9;
 
     void setContent(String content);
 

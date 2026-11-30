@@ -51,6 +51,17 @@
             android:src="@drawable/ic_format_italic_white_24dp"
             android:visibility="gone" />
 
+        <!-- The highlighter: pastel colors -->
+        <ImageView
+            android:id="@+id/IV_diary_marker"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/marker"
+            android:scaleType="center"
+            android:src="@drawable/ic_marker_white_24dp"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/IV_diary_list"
             android:layout_width="0dp"
@@ -58,6 +69,17 @@
             android:layout_weight="1"
             android:scaleType="center"
             android:src="@drawable/ic_format_list_bulleted_white_24dp"
+            android:visibility="gone" />
+
+        <!-- "+": checklist, post-it, table, link, audio -->
+        <ImageView
+            android:id="@+id/IV_diary_plus"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/plus_more"
+            android:scaleType="center"
+            android:src="@drawable/ic_add_box_white_24dp"
             android:visibility="gone" />
 
         <ImageView

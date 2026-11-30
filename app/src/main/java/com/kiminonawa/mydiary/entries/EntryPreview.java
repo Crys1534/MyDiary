@@ -131,6 +131,11 @@ public final class EntryPreview {
         if (firstType == IDairyRow.TYPE_GALLERY) {
             return context.getString(R.string.entries_summary_gallery);
         }
+        if (firstType == IDairyRow.TYPE_NOTE) {
+            String note = com.kiminonawa.mydiary.entries.diary.item.DiaryNote.textOf(firstContent).trim();
+            return note.length() > 0 ? note.substring(0, Math.min(maxLength, note.length()))
+                    : context.getString(R.string.entries_summary_note);
+        }
         if (firstType == IDairyRow.TYPE_VIDEO) {
             return context.getString(R.string.entries_summary_video);
         }

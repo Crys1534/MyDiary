@@ -100,6 +100,16 @@ public final class DiaryItemFactory {
                     ((DiaryTable) row).setDeleteClickListener(actions);
                 }
                 break;
+            case IDairyRow.TYPE_NOTE:
+                com.kiminonawa.mydiary.entries.diary.item.DiaryNote note =
+                        new com.kiminonawa.mydiary.entries.diary.item.DiaryNote(activity);
+                note.setContent(content);
+                note.setEditMode(editMode);
+                if (editMode) {
+                    note.setDeleteClickListener(actions);
+                    note.setLongClickListener(actions.getPhotoLongClickListener());
+                }
+                return note;
             case IDairyRow.TYPE_CHECKLIST:
                 row = new DiaryChecklist(activity, helper);
                 row.setEditMode(editMode);

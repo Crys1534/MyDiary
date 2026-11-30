@@ -22,6 +22,27 @@ public class RichText {
     public static final char BOLD_END = '';
     public static final char ITALIC_START = '';
     public static final char ITALIC_END = '';
+    //Pastel highlighter (this fork): the start mark says the color (one of HIGHLIGHT_COLORS), one end mark for all
+    public static final char HIGHLIGHT_START = '';
+    public static final char HIGHLIGHT_END = '';
+    //Yellow, pink, green, blue, lilac: a little transparent, so the lines of the sheet are seen under them
+    public static final int[] HIGHLIGHT_COLORS = {0x99FFEE58, 0x99F8A5C2, 0x99A5D6A7, 0x9990CAF9, 0x99CE93D8};
+
+    /**
+     * The pastel color of a highlighter.
+     */
+    public static class HighlightSpan extends android.text.style.BackgroundColorSpan {
+        public final int index;
+
+        public HighlightSpan(int index) {
+            super(HIGHLIGHT_COLORS[Math.max(0, Math.min(HIGHLIGHT_COLORS.length - 1, index))]);
+            this.index = Math.max(0, Math.min(HIGHLIGHT_COLORS.length - 1, index));
+        }
+    }
+
+    private static boolean isHighlightStart(char c) {
+        return c >= HIGHLIGHT_START && c < HIGHLIGHT_START + HIGHLIGHT_COLORS.length;
+    }
 
     /**
      * Saved text -> text with real bold / italic spans, to show in an EditText.
@@ -33,9 +54,24 @@ public class RichText {
         SpannableStringBuilder out = new SpannableStringBuilder();
         int boldStart = -1;
         int italicStart = -1;
+        int highlightStart = -1;
+        int highlightColor = 0;
         for (int i = 0; i < markup.length(); i++) {
             char c = markup.charAt(i);
-            if (c == BOLD_START) {
+            if (isHighlightStart(c)) {
+                if (highlightStart >= 0) {
+                    setHighlight(out, highlightStart, out.length(), highlightColor);
+                }
+                highlightStart = out.length();
+                highlightColor = c - HIGHLIGHT_START;
+            } else if (c == HIGHLIGHT_END) {
+                if (highlightStart >= 0) {
+                    setHighlight(out, highlightStart, out.length(), highlightColor);
+                    highlightStart = -1;
+                }
+            } else if (c >= '' && c <= '' && !ListFormat.isMark(c) && !isMark(c)) {
+                //A mark of a newer version: not shown
+            } else if (c == BOLD_START) {
                 if (boldStart < 0) {
                     boldStart = out.length();
                 }
@@ -64,6 +100,9 @@ public class RichText {
         if (italicStart >= 0) {
             setStyle(out, italicStart, out.length(), Typeface.ITALIC);
         }
+        if (highlightStart >= 0) {
+            setHighlight(out, highlightStart, out.length(), highlightColor);
+        }
         return out;
     }
 
@@ -77,8 +116,17 @@ public class RichText {
         int length = text.length();
         boolean[] bold = new boolean[length];
         boolean[] italic = new boolean[length];
+        int[] highlight = new int[length];
+        java.util.Arrays.fill(highlight, -1);
         if (text instanceof Spanned) {
             Spanned spanned = (Spanned) text;
+            for (HighlightSpan span : spanned.getSpans(0, length, HighlightSpan.class)) {
+                int start = Math.max(0, spanned.getSpanStart(span));
+                int end = Math.min(length, spanned.getSpanEnd(span));
+                for (int i = start; i < end; i++) {
+                    highlight[i] = span.index;
+                }
+            }
             for (StyleSpan span : spanned.getSpans(0, length, StyleSpan.class)) {
                 int start = Math.max(0, spanned.getSpanStart(span));
                 int end = Math.min(length, spanned.getSpanEnd(span));
@@ -97,11 +145,21 @@ public class RichText {
         StringBuilder sb = new StringBuilder();
         boolean inBold = false;
         boolean inItalic = false;
+        int inHighlight = -1;
         for (int i = 0; i < length; i++) {
             char c = text.charAt(i);
             //Never let the text itself break the marks
             if (isMark(c)) {
                 continue;
+            }
+            if (highlight[i] != inHighlight) {
+                if (inHighlight >= 0) {
+                    sb.append(HIGHLIGHT_END);
+                }
+                if (highlight[i] >= 0) {
+                    sb.append((char) (HIGHLIGHT_START + highlight[i]));
+                }
+                inHighlight = highlight[i];
             }
             if (bold[i] && !inBold) {
                 sb.append(BOLD_START);
@@ -125,11 +183,52 @@ public class RichText {
         if (inItalic) {
             sb.append(ITALIC_END);
         }
+        if (inHighlight >= 0) {
+            sb.append(HIGHLIGHT_END);
+        }
         return sb.toString();
     }
 
     private static boolean isMark(char c) {
-        return c == BOLD_START || c == BOLD_END || c == ITALIC_START || c == ITALIC_END;
+        return c == BOLD_START || c == BOLD_END || c == ITALIC_START || c == ITALIC_END
+                || isHighlightStart(c) || c == HIGHLIGHT_END;
+    }
+
+    /**
+     * The highlighter on the selected part: a pastel color (0..4), or -1 to take it away.
+     * A part can have only one color (the new one replaces the old one).
+     */
+    public static void applyHighlight(Editable text, int start, int end, int color) {
+        if (start > end) {
+            int temp = start;
+            start = end;
+            end = temp;
+        }
+        start = Math.max(0, start);
+        end = Math.min(text.length(), end);
+        if (start >= end) {
+            return;
+        }
+        for (HighlightSpan span : text.getSpans(start, end, HighlightSpan.class)) {
+            int spanStart = text.getSpanStart(span);
+            int spanEnd = text.getSpanEnd(span);
+            text.removeSpan(span);
+            if (spanStart < start) {
+                setHighlight(text, spanStart, start, span.index);
+            }
+            if (spanEnd > end) {
+                setHighlight(text, end, spanEnd, span.index);
+            }
+        }
+        if (color >= 0) {
+            setHighlight(text, start, end, color);
+        }
+    }
+
+    private static void setHighlight(Spannable text, int start, int end, int color) {
+        if (end > start) {
+            text.setSpan(new HighlightSpan(color), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
     }
 
     /**

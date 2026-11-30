@@ -315,7 +315,8 @@ public class DiaryItemHelper extends Observable {
      * @return false when nothing changed (it would stay in the same place)
      */
     public boolean movePhotoRow(int from, int insertBefore) {
-        if (from < 0 || from >= diaryItemList.size() || !isShownPhoto(diaryItemList.get(from))) {
+        if (from < 0 || from >= diaryItemList.size()
+                || !(isShownPhoto(diaryItemList.get(from)) || diaryItemList.get(from) instanceof DiaryNote)) {
             return false;
         }
         //The photo that is only the cover stays first (it is not seen)
@@ -396,6 +397,24 @@ public class DiaryItemHelper extends Observable {
      */
     public boolean toggleItalicAtFocus(View focusView) {
         return toggleStyleAtFocus(focusView, true);
+    }
+
+    /**
+     * The highlighter: a pastel color on the selected text (-1 takes it away).
+     *
+     * @return false when no text is selected
+     */
+    public boolean highlightAtFocus(View focusView, int color) {
+        if (findRowByEditText(focusView) < 0 || !(focusView instanceof FormatEditText)) {
+            return false;
+        }
+        FormatEditText editText = (FormatEditText) focusView;
+        int[] range = editText.getFormatRange();
+        if (range == null) {
+            return false;
+        }
+        RichText.applyHighlight(editText.getText(), range[0], range[1], color);
+        return true;
     }
 
     private boolean toggleStyleAtFocus(View focusView, boolean italic) {
@@ -658,6 +677,21 @@ public class DiaryItemHelper extends Observable {
     /**
      * A new table (3 columns, 3 rows) where the cursor is.
      */
+    /**
+     * A post-it where the cursor is (it can be moved later holding the finger on it).
+     */
+    public DiaryNote insertNoteAtFocus(View focusView, View.OnClickListener deleteListener,
+                                       View.OnLongClickListener moveListener) {
+        DiaryNote note = new DiaryNote(itemContentLayout.getContext());
+        note.setContent(null);
+        note.setEditMode(true);
+        note.setDeleteClickListener(deleteListener);
+        note.setLongClickListener(moveListener);
+        insertBlockAtFocus(focusView, note);
+        note.getEditText().requestFocus();
+        return note;
+    }
+
     public DiaryTable insertTableAtFocus(View focusView, View.OnClickListener deleteListener) {
         DiaryTable table = new DiaryTable(itemContentLayout.getContext());
         table.setContent(null);

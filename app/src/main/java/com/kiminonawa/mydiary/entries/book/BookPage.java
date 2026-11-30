@@ -43,6 +43,17 @@ public class BookPage {
         public String path;
         public RectF area;
         public float width, height, tilt, offsetX;
+        //Stuck with a frame and crooked like in the entry (or the book's own way when the entry did not choose)
+        public boolean framed = true;
+    }
+
+    /**
+     * A post-it stuck on the page.
+     */
+    public static class Note extends Piece {
+        public Layout layout;
+        public int color, side;
+        public float width, height;
     }
 
     /**

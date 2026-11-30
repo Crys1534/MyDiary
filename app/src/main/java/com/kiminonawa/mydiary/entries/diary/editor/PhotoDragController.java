@@ -1,5 +1,7 @@
 package com.kiminonawa.mydiary.entries.diary.editor;
 
+import com.kiminonawa.mydiary.R;
+
 import android.content.ClipData;
 import android.graphics.Canvas;
 import android.graphics.Point;
@@ -74,9 +76,30 @@ public class PhotoDragController implements View.OnLongClickListener, View.OnDra
         this.listener = listener;
     }
 
+    /**
+     * The row of the entry where this view is (its view that is a child of the list of rows).
+     */
+    private View rowOf(View v) {
+        View child = v;
+        while (child != null && child.getParent() != container) {
+            if (!(child.getParent() instanceof View)) {
+                return null;
+            }
+            child = (View) child.getParent();
+        }
+        return child;
+    }
+
+    private static boolean isMovable(Object view) {
+        return view instanceof DiaryPhotoLayout
+                || (view instanceof View && Boolean.TRUE.equals(((View) view).getTag(R.id.diary_movable_row)));
+    }
+
     @Override
-    public boolean onLongClick(View v) {
-        if (!(v instanceof DiaryPhotoLayout) || helper.getItemSize() < 2) {
+    public boolean onLongClick(View pressed) {
+        //A photo, or a post-it (pressed on its paper or its buttons)
+        View v = isMovable(pressed) ? pressed : rowOf(pressed);
+        if (v == null || !isMovable(v) || helper.getItemSize() < 2) {
             return false;
         }
         //The page that scrolls: it listens to the drag (it also has to scroll by itself)
@@ -101,7 +124,7 @@ public class PhotoDragController implements View.OnLongClickListener, View.OnDra
     @Override
     public boolean onDrag(View view, DragEvent event) {
         Object state = event.getLocalState();
-        if (!(state instanceof DiaryPhotoLayout)) {
+        if (!isMovable(state)) {
             return false;
         }
         switch (event.getAction()) {

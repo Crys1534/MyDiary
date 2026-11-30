@@ -383,4 +383,39 @@
     <string name="book_page_one">página %1$d de %2$d</string>
     <string name="book_video">Video</string>
     <string name="book_audio">Nota de voz</string>
+    <string name="marker">Marcatextos</string>
+    <string-array name="marker_colors">
+        <item>Amarillo</item>
+        <item>Rosa</item>
+        <item>Verde</item>
+        <item>Azul</item>
+        <item>Lila</item>
+    </string-array>
+    <string name="marker_remove">Quitar marcatextos</string>
+    <string name="plus_more">Más cosas para agregar</string>
+    <string name="plus_checklist">Lista de pendientes</string>
+    <string name="plus_note">Post-it</string>
+    <string name="plus_table">Tabla</string>
+    <string name="plus_link">Enlace</string>
+    <string name="plus_audio">Audio</string>
+    <string name="note_hint">Escribe una nota…</string>
+    <string name="note_color">Cambiar color</string>
+    <string name="note_side">Lado</string>
+    <string name="note_move">Mover</string>
+    <string name="note_move_hint">Mantén el dedo sobre el post-it y arrástralo hacia arriba o abajo</string>
+    <string name="note_delete">Borrar post-it</string>
+    <string name="photo_place">Pegar la foto</string>
+    <string name="photo_place_size">Tamaño</string>
+    <string name="photo_place_small">Chica</string>
+    <string name="photo_place_medium">Mediana</string>
+    <string name="photo_place_big">Grande</string>
+    <string name="photo_place_side">Lugar</string>
+    <string name="photo_place_left">Izquierda</string>
+    <string name="photo_place_middle">Centro</string>
+    <string name="photo_place_right">Derecha</string>
+    <string name="photo_place_tilt">Pegada</string>
+    <string name="photo_place_straight">Recta</string>
+    <string name="photo_place_crooked">Un poco chueca</string>
+    <string name="entries_summary_note">Post-it</string>
+    <string name="subtopic_menu">Opciones de esta categoría</string>
 </resources>

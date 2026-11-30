@@ -19,7 +19,63 @@ import java.util.Locale;
  */
 public final class PhotoArea {
 
-    public static final PhotoArea NONE = new PhotoArea(null, null, false);
+    public static final PhotoArea NONE = new PhotoArea(null, null, false, null);
+
+    /**
+     * How the photo is stuck on the page (this fork): its size, its side and if it is a bit crooked, like a photo
+     * stuck in a real notebook. Null: the whole width, straight (like before).
+     * Text form: {@code p=size,side,tilt} (size 0 small / 1 medium / 2 big; side 0 left / 1 middle / 2 right;
+     * tilt 0 straight / 1 crooked).
+     */
+    public static final class Placement {
+        public static final float[] SIZES = {0.5f, 0.72f, 1f};
+        public final int size, side;
+        public final boolean tilt;
+
+        public Placement(int size, int side, boolean tilt) {
+            this.size = Math.max(0, Math.min(2, size));
+            this.side = Math.max(0, Math.min(2, side));
+            this.tilt = tilt;
+        }
+
+        public float widthFraction() {
+            return SIZES[size];
+        }
+
+        /**
+         * The degrees it is turned (a little to one side or the other, depending on where it is).
+         */
+        public float degrees() {
+            return !tilt ? 0f : (side == 0 ? -3f : (side == 1 ? 1.5f : 3f));
+        }
+
+        boolean isDefault() {
+            return size == 2 && side == 1 && !tilt;
+        }
+
+        @Override
+        public String toString() {
+            return size + "," + side + "," + (tilt ? 1 : 0);
+        }
+
+        static Placement parse(String text) {
+            String[] parts = text.trim().split(",");
+            if (parts.length != 3) {
+                return null;
+            }
+            try {
+                return new Placement(Integer.parseInt(parts[0].trim()), Integer.parseInt(parts[1].trim()),
+                        "1".equals(parts[2].trim()));
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+    }
+
+    /**
+     * How it is stuck on the page, or null for the whole width (see Placement).
+     */
+    public final Placement place;
 
     /**
      * The area inside the entry (4:3), or null for the center.
@@ -35,10 +91,11 @@ public final class PhotoArea {
      */
     public final boolean coverOnly;
 
-    private PhotoArea(RectF body, RectF cover, boolean coverOnly) {
+    private PhotoArea(RectF body, RectF cover, boolean coverOnly, Placement place) {
         this.body = body;
         this.cover = cover;
         this.coverOnly = coverOnly;
+        this.place = place;
     }
 
     public static PhotoArea of(RectF body, RectF cover) {
@@ -46,26 +103,38 @@ public final class PhotoArea {
     }
 
     public static PhotoArea of(RectF body, RectF cover, boolean coverOnly) {
-        if (body == null && cover == null && !coverOnly) {
+        return of(body, cover, coverOnly, null);
+    }
+
+    public static PhotoArea of(RectF body, RectF cover, boolean coverOnly, Placement place) {
+        if (place != null && place.isDefault()) {
+            place = null;
+        }
+        if (body == null && cover == null && !coverOnly && place == null) {
             return NONE;
         }
-        return new PhotoArea(body == null ? null : new RectF(body), cover == null ? null : new RectF(cover), coverOnly);
+        return new PhotoArea(body == null ? null : new RectF(body), cover == null ? null : new RectF(cover), coverOnly,
+                place);
     }
 
     public PhotoArea withBody(RectF newBody) {
-        return of(newBody, cover, coverOnly);
+        return of(newBody, cover, coverOnly, place);
     }
 
     public PhotoArea withCover(RectF newCover) {
-        return of(body, newCover, coverOnly);
+        return of(body, newCover, coverOnly, place);
     }
 
     public PhotoArea withCoverOnly(boolean newCoverOnly) {
-        return of(body, cover, newCoverOnly);
+        return of(body, cover, newCoverOnly, place);
+    }
+
+    public PhotoArea withPlace(Placement newPlace) {
+        return of(body, cover, coverOnly, newPlace);
     }
 
     public boolean isEmpty() {
-        return body == null && cover == null && !coverOnly;
+        return body == null && cover == null && !coverOnly && place == null;
     }
 
     /**
@@ -78,6 +147,7 @@ public final class PhotoArea {
         RectF body = null;
         RectF cover = null;
         boolean coverOnly = false;
+        Placement place = null;
         for (String part : text.split(";")) {
             int equals = part.indexOf('=');
             if (equals < 0) {
@@ -88,6 +158,10 @@ public final class PhotoArea {
                 coverOnly = "1".equals(part.substring(equals + 1).trim());
                 continue;
             }
+            if ("p".equals(key)) {
+                place = Placement.parse(part.substring(equals + 1));
+                continue;
+            }
             RectF rect = parseRect(part.substring(equals + 1));
             if ("b".equals(key)) {
                 body = rect;
@@ -95,7 +169,7 @@ public final class PhotoArea {
                 cover = rect;
             }
         }
-        return of(body, cover, coverOnly);
+        return of(body, cover, coverOnly, place);
     }
 
     /**
@@ -147,6 +221,12 @@ public final class PhotoArea {
                 text.append(';');
             }
             text.append("o=1");
+        }
+        if (place != null) {
+            if (text.length() > 0) {
+                text.append(';');
+            }
+            text.append("p=").append(place.toString());
         }
         return text.toString();
     }

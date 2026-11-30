@@ -3,4 +3,7 @@
     <!-- The delete button of a table in an entry (the view is made in code, see DiaryTable) -->
     <item name="IV_diary_table_delete" type="id" />
     <item name="IV_diary_gallery_delete" type="id" />
+    <!-- Post-its (DiaryNote): its delete button; and the mark of the rows that can be dragged up or down -->
+    <item name="IV_diary_note_delete" type="id" />
+    <item name="diary_movable_row" type="id" />
 </resources>

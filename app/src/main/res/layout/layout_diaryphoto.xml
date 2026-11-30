@@ -41,6 +41,21 @@
         android:src="@drawable/ic_area_white_24dp"
         android:visibility="gone" />
 
+    <!-- Edit mode: how it is stuck on the page (size, side, crooked) -->
+    <ImageView
+        android:id="@+id/IV_diary_photo_place"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toRightOf="@id/IV_diary_photo_crop"
+        android:background="@drawable/diary_photo_star_bg"
+        android:contentDescription="@string/photo_place"
+        android:padding="6dp"
+        android:src="@drawable/ic_open_with_white_24dp"
+        android:visibility="gone" />
+
     <ImageView
         android:id="@+id/IV_diary_photo_delete"
         android:layout_width="wrap_content"

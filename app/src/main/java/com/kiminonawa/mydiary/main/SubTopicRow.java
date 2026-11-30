@@ -44,7 +44,15 @@ public final class SubTopicRow {
     /**
      * Fills the row (it stays hidden when nothing is inside this category).
      */
+    //The row that is shown now and its category (to draw it again after a change)
+    private static java.lang.ref.WeakReference<RecyclerView> lastRow;
+    private static long lastParent = -1;
+    //The category inside that is being edited
+    private static ITopic editing;
+
     public static void show(final Activity activity, final RecyclerView row, long topicId) {
+        lastRow = new java.lang.ref.WeakReference<>(row);
+        lastParent = topicId;
         final List<ITopic> inside = read(activity, topicId);
         if (inside.isEmpty()) {
             row.setVisibility(View.GONE);
@@ -86,6 +94,124 @@ public final class SubTopicRow {
     public static void setShown(RecyclerView row, boolean shown) {
         boolean hasInside = Boolean.TRUE.equals(row.getTag(R.id.RV_diary_subtopics));
         row.setVisibility(shown && hasInside ? View.VISIBLE : View.GONE);
+        //It goes away when the list is scrolled: seen again when the tab is opened
+        if (row.getParent() instanceof com.google.android.material.appbar.AppBarLayout && shown) {
+            ((com.google.android.material.appbar.AppBarLayout) row.getParent()).setExpanded(true, false);
+        }
+    }
+
+    /**
+     * Draws the row again (something of a category inside changed).
+     */
+    public static void refresh(Activity activity) {
+        RecyclerView row = lastRow == null ? null : lastRow.get();
+        if (row != null && lastParent != -1) {
+            boolean visible = row.getVisibility() == View.VISIBLE;
+            show(activity, row, lastParent);
+            if (!visible) {
+                setShown(row, false);
+            }
+        }
+    }
+
+    /**
+     * The "..." of a small notebook (or holding the finger on it): edit it, its photo, its banner, take it out.
+     */
+    private static void showMenu(final Activity activity, View anchor, final ITopic topic) {
+        final boolean hasCover = com.kiminonawa.mydiary.shared.TopicArt.has(activity, topic.getType(), topic.getId(),
+                com.kiminonawa.mydiary.shared.TopicArt.COVER);
+        final boolean hasBanner = com.kiminonawa.mydiary.shared.TopicArt.has(activity, topic.getType(), topic.getId(),
+                com.kiminonawa.mydiary.shared.TopicArt.BANNER);
+        android.widget.PopupMenu menu = new android.widget.PopupMenu(activity, anchor);
+        if (activity instanceof TopicDetailDialogFragment.TopicCreatedCallback
+                && activity instanceof androidx.fragment.app.FragmentActivity) {
+            menu.getMenu().add(0, 1, 0, R.string.cover_tags_edit);
+        }
+        menu.getMenu().add(0, 5, 1, R.string.topic_cover_choose);
+        if (hasCover) {
+            menu.getMenu().add(0, 6, 2, R.string.topic_cover_remove);
+        }
+        if (topic.getType() != ITopic.TYPE_CONTACTS) {
+            menu.getMenu().add(0, 7, 3, R.string.topic_banner_choose);
+            if (hasBanner) {
+                menu.getMenu().add(0, 8, 4, R.string.topic_banner_remove);
+            }
+        }
+        menu.getMenu().add(0, 4, 5, R.string.topic_move_out);
+        menu.setOnMenuItemClickListener(new android.widget.PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(android.view.MenuItem item) {
+                editing = topic;
+                switch (item.getItemId()) {
+                    case 1:
+                        TopicDetailDialogFragment.newInstance(true, -1, topic.getId(), topic.getTitle(),
+                                topic.getType(), topic.getColor())
+                                .show(((androidx.fragment.app.FragmentActivity) activity).getSupportFragmentManager(),
+                                        "createTopicDialogFragment");
+                        break;
+                    case 5:
+                        TopicArtPicker.start(activity, topic.getId(), topic.getType(),
+                                com.kiminonawa.mydiary.shared.TopicArt.COVER);
+                        break;
+                    case 6:
+                        TopicArtPicker.remove(activity, topic.getId(), topic.getType(),
+                                com.kiminonawa.mydiary.shared.TopicArt.COVER);
+                        refresh(activity);
+                        break;
+                    case 7:
+                        TopicArtPicker.start(activity, topic.getId(), topic.getType(),
+                                com.kiminonawa.mydiary.shared.TopicArt.BANNER);
+                        break;
+                    case 8:
+                        TopicArtPicker.remove(activity, topic.getId(), topic.getType(),
+                                com.kiminonawa.mydiary.shared.TopicArt.BANNER);
+                        break;
+                    case 4:
+                        DBManager dbManager = new DBManager(activity);
+                        dbManager.opeDB();
+                        dbManager.setTopicParent(topic.getId(), 0);
+                        dbManager.closeDB();
+                        refresh(activity);
+                        break;
+                    default:
+                        break;
+                }
+                return true;
+            }
+        });
+        menu.show();
+    }
+
+    /**
+     * The window of edit of a category inside this one was saved (the screen gives it here).
+     */
+    public static void onTopicUpdated(Activity activity, String title, int color, int bgStatus, String bgFileName) {
+        if (editing == null) {
+            return;
+        }
+        DBManager dbManager = new DBManager(activity);
+        dbManager.opeDB();
+        dbManager.updateTopic(editing.getId(), title, color);
+        dbManager.closeDB();
+        java.io.File bgFile = com.kiminonawa.mydiary.shared.ThemeManager.getInstance()
+                .getTopicBgSavePathFile(activity, editing.getId(), editing.getType());
+        try {
+            if (bgStatus == TopicDetailDialogFragment.TOPIC_BG_ADD_PHOTO) {
+                if (bgFile.exists()) {
+                    bgFile.delete();
+                }
+                FileManager temp = new FileManager(activity, FileManager.TEMP_DIR);
+                org.apache.commons.io.FileUtils.moveFile(new java.io.File(temp.getDirAbsolutePath() + "/" + bgFileName),
+                        bgFile);
+            } else if (bgStatus == TopicDetailDialogFragment.TOPIC_BG_REVERT_DEFAULT && bgFile.exists()) {
+                bgFile.delete();
+            }
+        } catch (Exception e) {
+            android.widget.Toast.makeText(activity, activity.getString(R.string.topic_topic_bg_fail),
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+        editing = null;
+        refresh(activity);
     }
 
     private static List<ITopic> read(Context context, long topicId) {
@@ -217,6 +343,20 @@ public final class SubTopicRow {
                 @Override
                 public void onClick(View v) {
                     open(activity, topic);
+                }
+            });
+            final View menuButton = root.findViewById(R.id.IV_topic_menu);
+            menuButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    showMenu(activity, v, topic);
+                }
+            });
+            notebook.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View v) {
+                    showMenu(activity, menuButton, topic);
+                    return true;
                 }
             });
         }

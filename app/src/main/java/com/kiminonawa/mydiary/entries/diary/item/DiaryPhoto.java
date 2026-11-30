@@ -99,6 +99,7 @@ public class DiaryPhoto implements IDairyRow {
         if (photoUri != null && !area.coverOnly) {
             diaryPhotoLayout.setPhotoUri(photoUri, area.body);
         }
+        diaryPhotoLayout.setPlacement(area.place);
     }
 
     /**

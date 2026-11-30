@@ -186,7 +186,7 @@ def write_entry():
     # checklist (keyboard closed first, the edit bar is under it)
     close_keyboard()
     sleep(1)
-    tap(rid="IV_diary_checklist")
+    plus("Checklist")
     sleep(1)
     type_text("comprar pan")
     key(66)  # enter -> next line
@@ -305,7 +305,7 @@ def audio_messages():
 def add_audio(url, tag):
     close_keyboard()
     sleep(1)
-    if not tap(rid="IV_diary_audio"):
+    if not plus("Audio"):
         show("no_audio_button_%s" % tag, full=True)
         return False
     sleep(2)
@@ -459,7 +459,7 @@ def report_edit_bar(label):
     """Says whether the buttons of the edit bar are inside the screen (not hidden by the keyboard)."""
     size = adb("shell", "wm", "size").strip().split(":")[-1].strip()
     h = int(size.split("x")[-1]) if "x" in size else 0
-    for rid in ("IV_diary_bold", "IV_diary_checklist", "IV_diary_save"):
+    for rid in ("IV_diary_bold", "IV_diary_plus", "IV_diary_save"):
         n = find(rid=rid)
         if n is None:
             log("   EDIT BAR %s: %s not in the screen tree" % (label, rid))
@@ -812,6 +812,15 @@ def today_test():
         sleep(1)
         key(4)
         sleep(2)
+
+
+def plus(label):
+    """Checklist, post-it, table, link and audio are in the "+" button of the edit bar."""
+    if not tap(rid="IV_diary_plus"):
+        log("   NO PLUS BUTTON")
+        return False
+    sleep(1)
+    return tap_menu_item(label)
 
 
 def tap_menu_item(prefix):
@@ -1399,7 +1408,7 @@ def pick_audio_from_phone(name):
     """Audio button -> 'From my phone' -> the system file window -> the file with this name."""
     close_keyboard()
     sleep(1)
-    if not tap(rid="IV_diary_audio"):
+    if not plus("Audio"):
         log("   FEATURES: no audio button")
         return False
     sleep(2)
@@ -1481,7 +1490,7 @@ def features_test():
     # 2. a link with its preview (needs internet)
     close_keyboard()
     sleep(1)
-    if tap(rid="IV_diary_link"):
+    if plus("Link"):
         sleep(2)
         show("feat_link_dialog", full=True)
         type_text("https://es.wikipedia.org/wiki/Monterrey")
@@ -1770,7 +1779,7 @@ def notes_features_test():
 
     # --- the table (at the end of the entry)
     close_keyboard()
-    if tap(rid="IV_diary_table"):
+    if plus("Table"):
         sleep(2)
         show("notes_table_added", full=True)
         cells = [x for x in nodes() if x["cls"].endswith("EditText") and x["b"][1] > 300]
@@ -2196,6 +2205,13 @@ def folders_art_test():
         show("fa_diary_row", full=True)
         row_titles = [x["text"] for x in nodes() if x["rid"].endswith("TV_topic_title")]
         log("   folders: row in DIARY = %s" % row_titles)
+        mm = find(rid="IV_topic_menu")
+        if mm:
+            tap_xy(mm["cx"], mm["cy"])
+            sleep(1)
+            show("fa_row_menu", full=True)
+            key(4)
+            sleep(1)
         m = find(text="Otro diario")
         if m:
             tap_xy(m["cx"], m["cy"])
@@ -2318,7 +2334,83 @@ def book_test():
             log("   book: no book button in the entry")
 
 
+def real_notebook_test():
+    """Like a real notebook: the highlighter, a post-it, a photo stuck small and crooked; then read in the book."""
+    if not open_diary_topic():
+        return
+    tap(rid="But_diary_topbar_diary")
+    sleep(2)
+    tap(rid="EDT_diary_title")
+    type_text("Hoja real")
+    tap(rid="LL_diary_item_content")
+    sleep(1)
+    type_text("marcatextos amarillo sobre esto")
+    n = find(text="marcatextos amarillo")
+    if n:
+        x = n["b"][0] + 60
+        adb("shell", "input", "swipe", str(x), str(n["cy"]), str(x), str(n["cy"]), "900")
+        sleep(1)
+    close_keyboard()
+    sleep(1)
+    show("real_edit_bar", full=True)
+    if tap(rid="IV_diary_marker"):
+        sleep(1)
+        show("real_marker_menu", full=True)
+        tap(text="Yellow")
+        sleep(1)
+    show("real_highlighted")
+    if plus("Post-it"):
+        sleep(1)
+        type_text("No olvidar el pastel")
+        close_keyboard()
+        sleep(1)
+        show("real_postit", full=True)
+        tap(text="Side")
+        sleep(1)
+        tap(desc="Change color")
+        sleep(1)
+        show("real_postit_side_color", full=True)
+    alive("post-it")
+    if pick_photo("real", 1):
+        if tap(rid="IV_diary_photo_place"):
+            sleep(1)
+            show("real_place_dialog", full=True)
+            for label in ("Small", "Right", "A bit crooked"):
+                m = find(text=label, contains=False)
+                if m:
+                    tap_xy(m["cx"], m["cy"])
+                    sleep(1)
+            show("real_place_chosen", full=True)
+            tap(rid="android:id/button1")
+            sleep(1)
+        show("real_photo_placed", full=True)
+    alive("photo placed")
+    tap(rid="IV_diary_save")
+    sleep(4)
+    show("real_saved", full=True)
+    path = pull_db("%s/real" % OUT)
+    if path:
+        import sqlite3
+        con = sqlite3.connect(path)
+        rows = con.execute("select i.diary_item_type, i.diary_item_content, i.diary_item_area from diary_item_entry_v2 i join diary_entry_v2 d on d._id = i.item_ref_diary_id where d.diary_title = 'Hoja real' order by i.diary_item_position").fetchall()
+        log("   real DB rows: %r" % [(t, c[:60] if c else c, a) for t, c, a in rows])
+        con.close()
+    entry = find(text="Hoja real")
+    if entry:
+        tap_xy(entry["cx"], entry["cy"])
+        sleep(3)
+        show("real_viewer", full=True)
+        if tap(rid="IV_diary_book"):
+            sleep(5)
+            show("real_book", full=True)
+            alive("real book")
+            key(4)
+            sleep(2)
+        close_viewer()
+
+
 step("notebooks and shortcut", notebooks_shortcut_test)
+step("real notebook", real_notebook_test)
 step("book reader", book_test)
 step("folders, cover and banner", folders_art_test)
 step("esoteric theme", esoteric_test)

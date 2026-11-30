@@ -23,7 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MemoActivity extends AppCompatActivity implements
-        View.OnClickListener, EditMemoDialogFragment.MemoCallback, OnStartDragListener {
+        View.OnClickListener, EditMemoDialogFragment.MemoCallback, OnStartDragListener,
+        com.kiminonawa.mydiary.main.TopicDetailDialogFragment.TopicCreatedCallback {
 
 
     /**
@@ -217,5 +218,24 @@ public class MemoActivity extends AppCompatActivity implements
         //The categories inside this one
         com.kiminonawa.mydiary.main.SubTopicRow.show(this,
                 (androidx.recyclerview.widget.RecyclerView) findViewById(R.id.RV_memo_subtopics), topicId);
+    }
+
+    /*
+     * A category inside this one: its window of edit, and its cover or banner from the gallery (see SubTopicRow)
+     */
+    public void TopicCreated(String topicTitle, int type, int color, int theme) {
+        //Categories are not made here
+    }
+
+    public void TopicUpdated(int position, String newTopicTitle, int color, int topicBgStatus, String newBgFileName) {
+        com.kiminonawa.mydiary.main.SubTopicRow.onTopicUpdated(this, newTopicTitle, color, topicBgStatus, newBgFileName);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (com.kiminonawa.mydiary.main.TopicArtPicker.handle(this, requestCode, resultCode, data)) {
+            com.kiminonawa.mydiary.main.SubTopicRow.refresh(this);
+        }
     }
 }

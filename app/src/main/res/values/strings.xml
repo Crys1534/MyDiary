@@ -384,4 +384,39 @@
     <string name="book_page_one">page %1$d of %2$d</string>
     <string name="book_video">Video</string>
     <string name="book_audio">Voice note</string>
+    <string name="marker">Highlighter</string>
+    <string-array name="marker_colors">
+        <item>Yellow</item>
+        <item>Pink</item>
+        <item>Green</item>
+        <item>Blue</item>
+        <item>Lilac</item>
+    </string-array>
+    <string name="marker_remove">Remove highlighter</string>
+    <string name="plus_more">More to add</string>
+    <string name="plus_checklist">Checklist</string>
+    <string name="plus_note">Post-it</string>
+    <string name="plus_table">Table</string>
+    <string name="plus_link">Link</string>
+    <string name="plus_audio">Audio</string>
+    <string name="note_hint">Write a note…</string>
+    <string name="note_color">Change color</string>
+    <string name="note_side">Side</string>
+    <string name="note_move">Move</string>
+    <string name="note_move_hint">Hold your finger on the post-it and drag it up or down</string>
+    <string name="note_delete">Delete post-it</string>
+    <string name="photo_place">Stick the photo</string>
+    <string name="photo_place_size">Size</string>
+    <string name="photo_place_small">Small</string>
+    <string name="photo_place_medium">Medium</string>
+    <string name="photo_place_big">Big</string>
+    <string name="photo_place_side">Place</string>
+    <string name="photo_place_left">Left</string>
+    <string name="photo_place_middle">Middle</string>
+    <string name="photo_place_right">Right</string>
+    <string name="photo_place_tilt">Stuck</string>
+    <string name="photo_place_straight">Straight</string>
+    <string name="photo_place_crooked">A bit crooked</string>
+    <string name="entries_summary_note">Post-it</string>
+    <string name="subtopic_menu">Options of this category</string>
 </resources>

@@ -36,7 +36,8 @@ import java.util.List;
 
 import info.hoang8f.android.segmented.SegmentedGroup;
 
-public class DiaryActivity extends AppCompatActivity implements RadioGroup.OnCheckedChangeListener {
+public class DiaryActivity extends AppCompatActivity implements RadioGroup.OnCheckedChangeListener,
+        com.kiminonawa.mydiary.main.TopicDetailDialogFragment.TopicCreatedCallback {
 
 
     /**
@@ -445,5 +446,24 @@ public class DiaryActivity extends AppCompatActivity implements RadioGroup.OnChe
     protected void onDestroy() {
         com.kiminonawa.mydiary.shared.CategoryTheme.reset();
         super.onDestroy();
+    }
+
+    /*
+     * A category inside this one: its window of edit, and its cover or banner from the gallery (see SubTopicRow)
+     */
+    public void TopicCreated(String topicTitle, int type, int color, int theme) {
+        //Categories are not made here
+    }
+
+    public void TopicUpdated(int position, String newTopicTitle, int color, int topicBgStatus, String newBgFileName) {
+        com.kiminonawa.mydiary.main.SubTopicRow.onTopicUpdated(this, newTopicTitle, color, topicBgStatus, newBgFileName);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (com.kiminonawa.mydiary.main.TopicArtPicker.handle(this, requestCode, resultCode, data)) {
+            com.kiminonawa.mydiary.main.SubTopicRow.refresh(this);
+        }
     }
 }

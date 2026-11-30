@@ -141,6 +141,8 @@ public class BookPageView extends View {
                     drawLines(canvas, (BookPage.Lines) piece, x);
                 } else if (piece instanceof BookPage.Photo) {
                     drawPhoto(canvas, (BookPage.Photo) piece, x, d);
+                } else if (piece instanceof BookPage.Note) {
+                    drawNote(canvas, (BookPage.Note) piece, x, d);
                 } else if (piece instanceof BookPage.Gallery) {
                     drawGallery(canvas, (BookPage.Gallery) piece, x, d);
                 }
@@ -217,6 +219,25 @@ public class BookPageView extends View {
         //The tape that holds it
         canvas.rotate(4, left + fw / 2, top);
         canvas.drawRect(left + fw / 2 - 22 * d, top - 7 * d, left + fw / 2 + 22 * d, top + 7 * d, tape);
+        canvas.restore();
+    }
+
+    private void drawNote(Canvas canvas, BookPage.Note note, float x, float d) {
+        float pad = 12 * d;
+        float left = x + Math.max(0, (geo.textWidth - note.width) * note.side / 2f);
+        float top = geo.slotTop(note.slot) + 8 * d;
+        float tilt = note.side == 0 ? -2.5f : (note.side == 1 ? 1.2f : 2.5f);
+        canvas.save();
+        canvas.rotate(tilt, left + note.width / 2, top + note.height / 2);
+        rect.set(left + 2 * d, top + 3 * d, left + note.width + 2 * d, top + note.height + 3 * d);
+        canvas.drawRect(rect, frameShadow);
+        Paint paperPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paperPaint.setColor(com.kiminonawa.mydiary.entries.diary.item.DiaryNote.COLORS[note.color]);
+        rect.set(left, top, left + note.width, top + note.height);
+        canvas.drawRect(rect, paperPaint);
+        canvas.drawRect(left + note.width / 2 - 22 * d, top - 6 * d, left + note.width / 2 + 22 * d, top + 6 * d, tape);
+        canvas.translate(left + pad, top + pad + 4 * d);
+        note.layout.draw(canvas);
         canvas.restore();
     }
 
