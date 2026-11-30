@@ -46,6 +46,9 @@ public class BookPageView extends View {
     private final Paint curl = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int ink, titleInk, soft;
     private final Matrix matrix = new Matrix();
+    //Where the photos are on the page (as drawn the last time): a tap on one opens it big
+    private final java.util.List<RectF> photoRects = new java.util.ArrayList<>();
+    private final java.util.ArrayList<String> photoPaths = new java.util.ArrayList<>();
     private final RectF rect = new RectF();
 
     public BookPageView(Context context, int holeColor) {
@@ -132,6 +135,8 @@ public class BookPageView extends View {
             shade.setShader(new LinearGradient(0, 0, shadeWidth, 0, night ? 0x66000000 : 0x38000000, 0, Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, shadeWidth, h, shade);
         }
+        photoRects.clear();
+        photoPaths.clear();
         if (page != null) {
             float x = left ? geo.textLeftOfLeftPage : geo.textLeftOfRightPage;
             for (BookPage.Piece piece : page.pieces) {
@@ -169,6 +174,24 @@ public class BookPageView extends View {
             p.close();
             canvas.drawPath(p, curl);
         }
+    }
+
+    /**
+     * The photo under this point of the page (its place in {@link #getPhotoPaths()}), or -1.
+     */
+    public int photoAt(float x, float y) {
+        float slack = 6 * getResources().getDisplayMetrics().density;
+        for (int i = 0; i < photoRects.size(); i++) {
+            RectF r = photoRects.get(i);
+            if (x >= r.left - slack && x <= r.right + slack && y >= r.top - slack && y <= r.bottom + slack) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public java.util.ArrayList<String> getPhotoPaths() {
+        return new java.util.ArrayList<>(photoPaths);
     }
 
     private void drawHeader(Canvas canvas, BookPage.Header header, float x, int w) {
@@ -209,6 +232,8 @@ public class BookPageView extends View {
         canvas.drawRect(rect, frameShadow);
         rect.set(left, top, left + fw, top + fh);
         canvas.drawRect(rect, frame);
+        photoRects.add(new RectF(left, top, left + fw, top + fh));
+        photoPaths.add(piece.path);
         rect.set(left + border, top + border, left + border + piece.width, top + border + piece.height);
         Bitmap bitmap = images.get(piece.path, (int) piece.width, (int) piece.height);
         if (bitmap != null) {
@@ -253,6 +278,8 @@ public class BookPageView extends View {
             canvas.drawRect(rect, frameShadow);
             rect.set(left, y, left + gallery.cell, y + gallery.cell);
             canvas.drawRect(rect, frame);
+            photoRects.add(new RectF(rect));
+            photoPaths.add(gallery.paths.get(i));
             rect.set(left + border, y + border, left + gallery.cell - border, y + gallery.cell - border);
             Bitmap bitmap = images.get(gallery.paths.get(i), (int) gallery.cell, (int) gallery.cell);
             if (bitmap != null) {

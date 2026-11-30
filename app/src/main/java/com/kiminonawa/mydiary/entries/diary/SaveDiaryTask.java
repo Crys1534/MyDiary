@@ -110,6 +110,11 @@ public class SaveDiaryTask extends BackgroundTask<Long, Integer> {
                     dbManager.insertDiaryContent(diaryItemHelper.get(i).getType(), i
                             , diaryItemHelper.get(i).getContent(), diaryId, diaryItemHelper.getAreaTextAt(i));
                 }
+                //The free highlighter, after the rows
+                String ink = diaryItemHelper.getInkContent();
+                if (ink != null) {
+                    dbManager.insertDiaryContent(IDairyRow.TYPE_INK, diaryItemHelper.getItemSize(), ink, diaryId, "");
+                }
                 dbManager.setTransactionSuccessful();
             } else {
                 saveResult = RESULT_INSERT_ERROR;

@@ -2335,7 +2335,22 @@ def book_test():
 
 
 def real_notebook_test():
-    """Like a real notebook: the highlighter, a post-it, a photo stuck small and crooked; then read in the book."""
+    """Like a real notebook: the letter of the settings, the free highlighter, a post-it, a photo stuck small and
+    crooked; then read in the book (and a photo opened big from the book)."""
+    # the letter of the entries
+    restart()
+    if tap(rid="IV_main_setting") and (sleep(2) or True) and tap(rid="IV_main_setting_setting_page"):
+        sleep(3)
+        if scroll_to("TV_setting_font"):
+            tap(rid="TV_setting_font")
+            sleep(2)
+            show("font_dialog", full=True)
+            tap(text="Patrick Hand")
+            sleep(1)
+            show("font_chosen", full=True)
+        key(4)
+        sleep(2)
+    restart()
     if not open_diary_topic():
         return
     tap(rid="But_diary_topbar_diary")
@@ -2359,6 +2374,23 @@ def real_notebook_test():
         tap(text="Yellow")
         sleep(1)
     show("real_highlighted")
+    # the free highlighter: with the finger
+    if tap(rid="IV_diary_marker"):
+        sleep(1)
+        show("ink_bar", full=True)
+        n = find(text="amarillo sobre esto") or find(text="marcatextos")
+        y = n["cy"] if n else 1500
+        adb("shell", "input", "swipe", "150", str(y), "800", str(y + 10), "800")
+        sleep(1)
+        if tap(desc="Pink"):
+            sleep(1)
+        adb("shell", "input", "swipe", "150", str(y + 120), "700", str(y + 100), "600")
+        sleep(1)
+        show("ink_strokes", full=True)
+        tap(text="Done")
+        sleep(1)
+        show("ink_done", full=True)
+    alive("free highlighter")
     if plus("Post-it"):
         sleep(1)
         type_text("No olvidar el pastel")
@@ -2394,7 +2426,7 @@ def real_notebook_test():
     if path:
         import sqlite3
         con = sqlite3.connect(path)
-        rows = con.execute("select i.diary_item_type, i.diary_item_content, i.diary_item_area from diary_item_entry_v2 i join diary_entry_v2 d on d._id = i.item_ref_diary_id where d.diary_title = 'Hoja real' order by i.diary_item_position").fetchall()
+        rows = con.execute("select i.diary_item_type, substr(i.diary_item_content, 1, 80), i.diary_item_area from diary_item_entry_v2 i join diary_entry_v2 d on d._id = i.item_ref_diary_id where d.diary_title = 'Hoja real' order by i.diary_item_position").fetchall()
         log("   real DB rows: %r" % [(t, c[:60] if c else c, a) for t, c, a in rows])
         con.close()
     entry = find(text="Hoja real")
@@ -2406,6 +2438,13 @@ def real_notebook_test():
             sleep(5)
             show("real_book", full=True)
             alive("real book")
+            # a tap on the photo of the page: it opens big
+            tap_xy(744, 1320)
+            sleep(3)
+            show("real_book_photo_big", full=True)
+            log("   book photo tap: %s" % adb("shell", "dumpsys", "activity", "activities").count("PhotoDetailViewerActivity"))
+            key(4)
+            sleep(2)
             key(4)
             sleep(2)
         close_viewer()

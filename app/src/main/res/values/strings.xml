@@ -419,4 +419,24 @@
     <string name="photo_place_crooked">A bit crooked</string>
     <string name="entries_summary_note">Post-it</string>
     <string name="subtopic_menu">Options of this category</string>
+    <string name="setting_font_title">Letter of the entries</string>
+    <string name="setting_font_hint">The letter your entries are written with (also in the notebook). Some are written by hand.</string>
+    <string-array name="entry_font_names">
+        <item>Normal of the phone</item>
+        <item>Kalam · by hand</item>
+        <item>Caveat · by hand</item>
+        <item>Patrick Hand · by hand</item>
+        <item>Indie Flower · by hand</item>
+        <item>Shadows Into Light · by hand</item>
+        <item>Gloria Hallelujah · by hand</item>
+        <item>Dancing Script · cursive</item>
+        <item>Architects Daughter · by hand</item>
+        <item>Lora · like a book</item>
+        <item>Special Elite · typewriter</item>
+        <item>Nunito · round</item>
+    </string-array>
+    <string name="ink_undo">Undo</string>
+    <string name="ink_eraser">Eraser</string>
+    <string name="ink_done">Done</string>
+    <string name="ink_hint">Mark with your finger · two fingers to zoom</string>
 </resources>

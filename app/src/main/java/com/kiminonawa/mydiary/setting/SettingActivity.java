@@ -141,6 +141,7 @@ public class SettingActivity extends AppCompatActivity implements View.OnClickLi
         initLanguage();
         initSounds();
         initPaper();
+        initFont();
         initVibration();
     }
 
@@ -298,6 +299,53 @@ public class SettingActivity extends AppCompatActivity implements View.OnClickLi
                 Sfx.play(SettingActivity.this, Sfx.Sound.PAGE_FLIP);
             }
         });
+    }
+
+    /**
+     * The letter of the entries: a list where each name is written with its letter.
+     */
+    private void initFont() {
+        final TextView chosen = (TextView) findViewById(R.id.TV_setting_font);
+        final String[] names = getResources().getStringArray(R.array.entry_font_names);
+        showFont(chosen, names);
+        chosen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<String>(
+                        SettingActivity.this, android.R.layout.select_dialog_singlechoice, names) {
+                    @Override
+                    public View getView(int position, View convertView, android.view.ViewGroup parent) {
+                        TextView row = (TextView) super.getView(position, convertView, parent);
+                        android.graphics.Typeface typeface = com.kiminonawa.mydiary.shared.EntryFont.typeface(
+                                SettingActivity.this, position);
+                        row.setTypeface(typeface != null ? typeface : android.graphics.Typeface.DEFAULT);
+                        row.setTextSize(20);
+                        return row;
+                    }
+                };
+                new androidx.appcompat.app.AlertDialog.Builder(SettingActivity.this)
+                        .setTitle(R.string.setting_font_title)
+                        .setSingleChoiceItems(adapter, com.kiminonawa.mydiary.shared.EntryFont.index(SettingActivity.this),
+                                new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface dialog, int which) {
+                                        com.kiminonawa.mydiary.shared.EntryFont.choose(SettingActivity.this, which);
+                                        Sfx.play(SettingActivity.this, Sfx.Sound.PEN_TICK);
+                                        showFont(chosen, names);
+                                        dialog.dismiss();
+                                    }
+                                })
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+            }
+        });
+    }
+
+    private void showFont(TextView chosen, String[] names) {
+        int index = com.kiminonawa.mydiary.shared.EntryFont.index(this);
+        chosen.setText(names[Math.min(index, names.length - 1)]);
+        android.graphics.Typeface typeface = com.kiminonawa.mydiary.shared.EntryFont.typeface(this, index);
+        chosen.setTypeface(typeface != null ? typeface : android.graphics.Typeface.DEFAULT);
     }
 
     private void initLanguage() {

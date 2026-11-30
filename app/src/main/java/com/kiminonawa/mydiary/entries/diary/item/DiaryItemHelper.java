@@ -38,6 +38,27 @@ public class DiaryItemHelper extends Observable {
         this.diaryItemList = new ArrayList<>();
     }
 
+    //The free highlighter over the page
+    private InkLayer ink;
+
+    public InkLayer getInk() {
+        if (ink == null) {
+            ink = new InkLayer(this, itemContentLayout);
+        }
+        return ink;
+    }
+
+    /**
+     * What the free highlighter saves (null when nothing was marked).
+     */
+    public String getInkContent() {
+        return ink == null ? null : ink.toJson();
+    }
+
+    public int indexOf(IDairyRow row) {
+        return diaryItemList.indexOf(row);
+    }
+
     /**
      * Make all item < 1 screen, so It should be computed show area.
      * The height & Width is fixed value for a device.
@@ -67,6 +88,10 @@ public class DiaryItemHelper extends Observable {
 
     public void initDiary() {
         //Remove old data
+        if (ink != null) {
+            ink.stopDrawing();
+            ink.clear();
+        }
         itemContentLayout.removeAllViews();
         diaryItemList.clear();
         nowPhotoCount = 0;

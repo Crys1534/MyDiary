@@ -104,6 +104,14 @@ public class EditorActions implements View.OnClickListener {
             button.setVisibility(View.VISIBLE);
             button.setOnClickListener(this);
         }
+        //Holding the highlighter: the selected text gets a color (the old way)
+        rootView.findViewById(R.id.IV_diary_marker).setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                showMarkerMenu(v);
+                return true;
+            }
+        });
         int[] inPlus = {R.id.IV_diary_checklist, R.id.IV_diary_audio, R.id.IV_diary_link, R.id.IV_diary_table};
         for (int id : inPlus) {
             rootView.findViewById(id).setVisibility(View.GONE);
@@ -171,6 +179,10 @@ public class EditorActions implements View.OnClickListener {
     @Override
     public void onClick(View v) {
         Activity activity = host.getEditorActivity();
+        if (v.getId() != R.id.IV_diary_marker && diaryItemHelper.getInk().isDrawing()) {
+            //Another button: the marking with the finger ends
+            diaryItemHelper.getInk().stopDrawing();
+        }
         switch (v.getId()) {
             case R.id.IV_diary_bold:
                 Sfx.play(activity, Sfx.Sound.PEN_TICK);
@@ -189,7 +201,14 @@ public class EditorActions implements View.OnClickListener {
                 diaryItemHelper.showListMenu(activity, v, host.getFocusView());
                 break;
             case R.id.IV_diary_marker:
-                showMarkerMenu(v);
+                //The free highlighter: mark with the finger (holding the button: mark the selected text)
+                Sfx.play(activity, Sfx.Sound.PEN_TICK);
+                if (diaryItemHelper.getInk().isDrawing()) {
+                    diaryItemHelper.getInk().stopDrawing();
+                } else {
+                    diaryItemHelper.getInk().startDrawing(activity);
+                    Toast.makeText(activity, R.string.ink_hint, Toast.LENGTH_SHORT).show();
+                }
                 break;
             case R.id.IV_diary_plus:
                 Sfx.play(activity, Sfx.Sound.PEN_TICK);

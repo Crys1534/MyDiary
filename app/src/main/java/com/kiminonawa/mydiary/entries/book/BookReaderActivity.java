@@ -265,6 +265,10 @@ public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity
 
             @Override
             public boolean onSingleTapUp(MotionEvent e) {
+                //A tap on a photo opens it big
+                if (!animating && openPhotoAt(e.getX(), e.getY())) {
+                    return true;
+                }
                 if (e.getX() > area.getWidth() / 2f) {
                     next();
                 } else {
@@ -299,6 +303,37 @@ public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity
             }
         });
         refresh();
+    }
+
+    /**
+     * Opens the photo under this point (of the pages that are seen), with the other photos of that page.
+     */
+    private boolean openPhotoAt(float x, float y) {
+        BookPageView[] seen = landscape ? new BookPageView[]{leftView, rightView} : new BookPageView[]{pageView};
+        for (BookPageView view : seen) {
+            if (view == null || view.getVisibility() != View.VISIBLE) {
+                continue;
+            }
+            if (x < view.getLeft() || x > view.getRight() || y < view.getTop() || y > view.getBottom()) {
+                continue;
+            }
+            int hit = view.photoAt(x - view.getLeft(), y - view.getTop());
+            if (hit < 0) {
+                return false;
+            }
+            java.util.ArrayList<android.net.Uri> uris = new java.util.ArrayList<>();
+            for (String path : view.getPhotoPaths()) {
+                uris.add(android.net.Uri.fromFile(new java.io.File(path)));
+            }
+            Sfx.play(this, Sfx.Sound.PHOTO);
+            Intent intent = new Intent(this, com.kiminonawa.mydiary.entries.photo.PhotoDetailViewerActivity.class);
+            intent.putParcelableArrayListExtra(
+                    com.kiminonawa.mydiary.entries.photo.PhotoDetailViewerActivity.DIARY_PHOTO_FILE_LIST, uris);
+            intent.putExtra(com.kiminonawa.mydiary.entries.photo.PhotoDetailViewerActivity.SELECT_POSITION, hit);
+            startActivity(intent);
+            return true;
+        }
+        return false;
     }
 
     private BookPage page(int i) {

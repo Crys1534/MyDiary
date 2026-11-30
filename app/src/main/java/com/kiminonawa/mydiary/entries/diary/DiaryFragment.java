@@ -371,6 +371,12 @@ public class DiaryFragment extends BaseDiaryFragment implements View.OnClickList
                                 diaryItemHelper.get(x).getContent(),
                                 diaryItemHelper.getAreaTextAt(x)));
             }
+            String ink = diaryItemHelper.getInkContent();
+            if (ink != null) {
+                diaryItemItemList.add(new BUDiaryItem(
+                        com.kiminonawa.mydiary.entries.diary.item.IDairyRow.TYPE_INK,
+                        diaryItemHelper.getItemSize(), ink, ""));
+            }
             BUDiaryEntries autoSaveDiary = new BUDiaryEntries(
                     NO_BU_DIARY_ID, NO_BU_DIARY_TIME,
                     titleTags.getTitle(),

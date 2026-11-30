@@ -38,11 +38,14 @@ public class BookGeometry {
         textLeftOfRightPage = 52 * density;
         textWidth = Math.max(80 * density, pageWidth - 84 * density);
 
-        Typeface body = font(context, "fonts/book_kalam.ttf", Typeface.DEFAULT);
+        //The letter chosen in the settings; with the normal one, the book is written by hand anyway
+        Typeface chosen = com.kiminonawa.mydiary.shared.EntryFont.get(context);
+        Typeface body = chosen != null ? chosen : font(context, "fonts/book_kalam.ttf", Typeface.DEFAULT);
+        float bodyScale = chosen != null ? com.kiminonawa.mydiary.shared.EntryFont.scale(context) : 1f;
         Typeface title = font(context, "fonts/nb_caveat.ttf", Typeface.DEFAULT_BOLD);
         bodyPaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
         bodyPaint.setTypeface(body);
-        bodyPaint.setTextSize((big ? 16.5f : 14.5f) * density);
+        bodyPaint.setTextSize((big ? 16.5f : 14.5f) * density * bodyScale);
         titlePaint = new TextPaint(TextPaint.ANTI_ALIAS_FLAG);
         titlePaint.setTypeface(title);
         titlePaint.setTextSize((big ? 32 : 28) * density);

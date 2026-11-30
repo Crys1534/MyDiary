@@ -100,6 +100,10 @@ public final class DiaryItemFactory {
                     ((DiaryTable) row).setDeleteClickListener(actions);
                 }
                 break;
+            case IDairyRow.TYPE_INK:
+                //Not a row: the strokes of the free highlighter over the page
+                helper.getInk().load(content);
+                return null;
             case IDairyRow.TYPE_NOTE:
                 com.kiminonawa.mydiary.entries.diary.item.DiaryNote note =
                         new com.kiminonawa.mydiary.entries.diary.item.DiaryNote(activity);

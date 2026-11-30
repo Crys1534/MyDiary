@@ -418,4 +418,24 @@
     <string name="photo_place_crooked">Un poco chueca</string>
     <string name="entries_summary_note">Post-it</string>
     <string name="subtopic_menu">Opciones de esta categoría</string>
+    <string name="setting_font_title">Letra de las entradas</string>
+    <string name="setting_font_hint">Con qué letra se ven tus entradas (también en el modo libreta). Varias son de escritura a mano.</string>
+    <string-array name="entry_font_names">
+        <item>Normal del teléfono</item>
+        <item>Kalam · a mano</item>
+        <item>Caveat · a mano</item>
+        <item>Patrick Hand · a mano</item>
+        <item>Indie Flower · a mano</item>
+        <item>Shadows Into Light · a mano</item>
+        <item>Gloria Hallelujah · a mano</item>
+        <item>Dancing Script · cursiva</item>
+        <item>Architects Daughter · a mano</item>
+        <item>Lora · de libro</item>
+        <item>Special Elite · máquina de escribir</item>
+        <item>Nunito · redondita</item>
+    </string-array>
+    <string name="ink_undo">Deshacer</string>
+    <string name="ink_eraser">Borrador</string>
+    <string name="ink_done">Listo</string>
+    <string name="ink_hint">Marca con el dedo · con dos dedos haces zoom</string>
 </resources>

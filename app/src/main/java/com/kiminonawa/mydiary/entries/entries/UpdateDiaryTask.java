@@ -111,6 +111,11 @@ public class UpdateDiaryTask extends BackgroundTask<Long, Integer> {
                 dbManager.insertDiaryContent(diaryItemHelper.get(i).getType(), i
                         , diaryItemHelper.get(i).getContent(), diaryId, diaryItemHelper.getAreaTextAt(i));
             }
+            //The free highlighter, after the rows
+            String ink = diaryItemHelper.getInkContent();
+            if (ink != null) {
+                dbManager.insertDiaryContent(IDairyRow.TYPE_INK, diaryItemHelper.getItemSize(), ink, diaryId, "");
+            }
             //Delete all dir if it is no file.
             if (diaryFileManager.getDir().listFiles().length == 0) {
                 FileUtils.deleteDirectory(diaryFileManager.getDir());

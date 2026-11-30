@@ -25,6 +25,8 @@ public interface IDairyRow {
     int TYPE_GALLERY = 8;
     //A post-it stuck on the page: JSON {"t":"the text","c":color 0..4,"a":0 left / 1 center / 2 right} (see DiaryNote)
     int TYPE_NOTE = 9;
+    //The free highlighter: the strokes over the page (one item at the end, never a row; see InkLayer)
+    int TYPE_INK = 10;
 
     void setContent(String content);
 

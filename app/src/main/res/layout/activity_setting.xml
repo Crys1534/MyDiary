@@ -335,6 +335,44 @@
                 android:background="@drawable/dash_line"
                 android:layerType="software" />
 
+            <!-- The letter of the entries -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/setting_group_margin_top"
+                android:text="@string/setting_font_title"
+                android:textColor="@color/app_text"
+                android:textSize="28dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/setting_content_margin_top"
+                android:text="@string/setting_font_hint"
+                android:textColor="@color/setting_hint_text_color"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/TV_setting_font"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/setting_content_margin_top"
+                android:background="@drawable/setting_font_box"
+                android:minHeight="52dp"
+                android:gravity="center_vertical"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textColor="@color/app_text"
+                android:textSize="20dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="@dimen/setting_content_margin_top"
+                android:background="@drawable/dash_line"
+                android:layerType="software" />
+
 
             <TextView
                 android:id="@+id/TV_setting_system_title"

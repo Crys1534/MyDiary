@@ -85,6 +85,8 @@ public final class PaperStyle {
             EsotericStyle.styleText(editText);
             return;
         }
+        //The letter chosen in the settings
+        EntryFont.apply(context, editText);
         if (isOn(context)) {
             applyAlways(context, editText);
         }
