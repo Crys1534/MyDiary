@@ -83,7 +83,7 @@
         <activity
             android:name=".entries.book.BookReaderActivity"
             android:screenOrientation="fullSensor"
-            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+            android:theme="@style/BookReaderTheme" />
         <activity
             android:name=".entries.video.VideoPlayerActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"

@@ -14,6 +14,7 @@ import com.kiminonawa.mydiary.db.DBStructure;
 import com.kiminonawa.mydiary.entries.diary.area.PhotoArea;
 import com.kiminonawa.mydiary.entries.diary.item.DiaryGallery;
 import com.kiminonawa.mydiary.entries.diary.item.IDairyRow;
+import com.kiminonawa.mydiary.entries.diary.item.ListFormat;
 import com.kiminonawa.mydiary.entries.diary.item.RichText;
 import com.kiminonawa.mydiary.shared.FileManager;
 
@@ -139,7 +140,14 @@ public final class BookMaker {
                 switch (type) {
                     case IDairyRow.TYPE_TEXT:
                         if (RichText.strip(text).trim().length() > 0) {
-                            addText(RichText.toSpannable(text));
+                            //Bold / italic, and the lists and quotes drawn (their marks are not letters)
+                            SpannableStringBuilder written = new SpannableStringBuilder(RichText.toSpannable(text));
+                            try {
+                                ListFormat.refresh(written, geo.density);
+                            } catch (RuntimeException e) {
+                                //Without the bullets the text is still read
+                            }
+                            addText(written);
                         }
                         break;
                     case IDairyRow.TYPE_CHECKLIST:

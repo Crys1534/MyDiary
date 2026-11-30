@@ -1,6 +1,5 @@
 package com.kiminonawa.mydiary.entries.book;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -33,7 +32,8 @@ import java.util.List;
  * Read the entries of a diary like a notebook, only to read them: with the phone on its side two pages are seen
  * (and a page turns like a real one); with the phone standing, one page and the edge of the next one.
  */
-public class BookReaderActivity extends Activity {
+//AppCompat: so the book is light or dark like the app (its own setting, not only the one of the phone)
+public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity {
 
     public static final String EXTRA_TOPIC_ID = "topicId";
     public static final String EXTRA_TITLE = "diaryTitle";

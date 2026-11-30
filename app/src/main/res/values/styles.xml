@@ -65,4 +65,9 @@
     <style name="CalendarDateTextNight">
         <item name="android:textColor">@color/calendar_date_text_night</item>
     </style>
+    <!-- Reading the entries like a notebook: the whole screen, light or dark like the rest of the app -->
+    <style name="BookReaderTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>
