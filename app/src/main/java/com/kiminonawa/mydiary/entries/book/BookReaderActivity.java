@@ -273,6 +273,12 @@ public class BookReaderActivity extends androidx.appcompat.app.AppCompatActivity
                 return true;
             }
 
+            //Quick taps: the second one of two is a "double tap", it turns a page too
+            @Override
+            public boolean onDoubleTap(MotionEvent e) {
+                return onSingleTapUp(e);
+            }
+
             @Override
             public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
                 if (Math.abs(velocityX) < Math.abs(velocityY) || Math.abs(velocityX) < 600) {
