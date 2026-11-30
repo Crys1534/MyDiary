@@ -41,6 +41,8 @@ public class DiaryNote implements IDairyRow {
     private final LinearLayout controls;
     private final ImageView IV_delete;
     private final View colorDot;
+    //The keyboard input of the text (taken away while only reading, given back to write)
+    private final android.text.method.KeyListener keyListener;
     private int color = 0;
     private int side = 2;
     private int position;
@@ -127,6 +129,7 @@ public class DiaryNote implements IDairyRow {
         note.addView(controls, controlsParams);
 
         root.addView(note);
+        keyListener = text.getKeyListener();
         setEditMode(false);
         paint();
         place();
@@ -290,7 +293,10 @@ public class DiaryNote implements IDairyRow {
         text.setFocusableInTouchMode(isEditMode);
         text.setCursorVisible(isEditMode);
         text.setLongClickable(isEditMode);
-        if (!isEditMode) {
+        if (isEditMode) {
+            text.setKeyListener(keyListener);
+            text.setHint(R.string.note_hint);
+        } else {
             text.setKeyListener(null);
             text.setHint(null);
         }

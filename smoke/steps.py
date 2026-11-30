@@ -2365,6 +2365,8 @@ def real_notebook_test():
         close_keyboard()
         sleep(1)
         show("real_postit", full=True)
+        adb("shell", "input", "swipe", "500", "1500", "500", "1000", "400")
+        sleep(1)
         tap(text="Side")
         sleep(1)
         tap(desc="Change color")
