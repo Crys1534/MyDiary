@@ -201,8 +201,11 @@ public class BookPageView extends View {
                 x, geo.baseline(header.slot), geo.smallPaint);
         if (header.title.length() > 0) {
             geo.titlePaint.setColor(titleInk);
-            String title = TextUtils.ellipsize(header.title, geo.titlePaint, max, TextUtils.TruncateAt.END).toString();
-            canvas.drawText(title, x, geo.slotTop(header.slot + 1) + geo.lineHeight * 1.62f, geo.titlePaint);
+            float first = geo.slotTop(header.slot + 1) + geo.lineHeight * 1.62f;
+            for (int i = 0; i < header.titleLines.size(); i++) {
+                canvas.drawText(header.titleLines.get(i), x,
+                        first + i * geo.lineHeight * BookMaker.TITLE_LINE_SLOTS, geo.titlePaint);
+            }
         }
     }
 

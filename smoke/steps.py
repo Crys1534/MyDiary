@@ -2356,7 +2356,8 @@ def real_notebook_test():
     tap(rid="But_diary_topbar_diary")
     sleep(2)
     tap(rid="EDT_diary_title")
-    type_text("Hoja real")
+    # a long title: it must be seen whole, never cut with "..."
+    type_text("Hoja real con un titulo muy largo que antes se cortaba con puntos suspensivos")
     tap(rid="LL_diary_item_content")
     sleep(1)
     type_text("marcatextos amarillo sobre esto")
@@ -2429,7 +2430,7 @@ def real_notebook_test():
     if path:
         import sqlite3
         con = sqlite3.connect(path)
-        rows = con.execute("select i.diary_item_type, substr(i.diary_item_content, 1, 80), i.diary_item_area from diary_item_entry_v2 i join diary_entry_v2 d on d._id = i.item_ref_diary_id where d.diary_title = 'Hoja real' order by i.diary_item_position").fetchall()
+        rows = con.execute("select i.diary_item_type, substr(i.diary_item_content, 1, 80), i.diary_item_area from diary_item_entry_v2 i join diary_entry_v2 d on d._id = i.item_ref_diary_id where d.diary_title like 'Hoja real%' order by i.diary_item_position").fetchall()
         log("   real DB rows: %r" % [(t, c[:60] if c else c, a) for t, c, a in rows])
         con.close()
     entry = find(text="Hoja real")

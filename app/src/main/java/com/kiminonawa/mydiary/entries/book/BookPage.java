@@ -26,6 +26,8 @@ public class BookPage {
      */
     public static class Header extends Piece {
         public String date, title;
+        //The title cut in lines that fit the page (a long title is never cut with "...")
+        public java.util.List<String> titleLines = new java.util.ArrayList<>();
     }
 
     /**

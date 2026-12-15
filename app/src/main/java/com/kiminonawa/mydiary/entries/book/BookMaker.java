@@ -110,6 +110,53 @@ public final class BookMaker {
         return geo.slotsPerPage - slot;
     }
 
+    //How many lines of the sheet one more line of the title takes
+    public static final float TITLE_LINE_SLOTS = 1.5f;
+
+    /**
+     * Cuts the title in lines that fit in the page (by words; a very long word is cut where it ends the line).
+     */
+    private java.util.List<String> wrapTitle(String title) {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        if (title.length() == 0) {
+            return lines;
+        }
+        android.text.TextPaint paint = geo.titlePaint;
+        float max = geo.pageWidth - Math.max(geo.textLeftOfLeftPage, geo.textLeftOfRightPage) - 20 * geo.density;
+        //A title that would fill the page is kept to the lines that leave room for some text
+        int most = Math.max(1, (int) ((geo.slotsPerPage - 5) / TITLE_LINE_SLOTS));
+        String line = "";
+        for (String word : title.split("\\s+")) {
+            String tried = line.length() == 0 ? word : line + " " + word;
+            if (paint.measureText(tried) <= max) {
+                line = tried;
+                continue;
+            }
+            if (line.length() > 0) {
+                lines.add(line);
+            }
+            line = word;
+            while (paint.measureText(line) > max && line.length() > 1) {
+                int fit = Math.max(1, paint.breakText(line, true, max, null));
+                lines.add(line.substring(0, fit));
+                line = line.substring(fit);
+            }
+        }
+        if (line.length() > 0) {
+            lines.add(line);
+        }
+        if (lines.size() > most) {
+            java.util.List<String> kept = new java.util.ArrayList<>(lines.subList(0, most));
+            StringBuilder rest = new StringBuilder(kept.get(most - 1));
+            for (int i = most; i < lines.size(); i++) {
+                rest.append(' ').append(lines.get(i));
+            }
+            kept.set(most - 1, android.text.TextUtils.ellipsize(rest.toString(), paint, max, android.text.TextUtils.TruncateAt.END).toString());
+            lines = kept;
+        }
+        return lines;
+    }
+
     private void addEntry(DBManager dbManager, Entry entry) {
         entryId = entry.id;
         //Every entry starts on a new page
@@ -119,7 +166,9 @@ public final class BookMaker {
                 .format(new Date(entry.time)).toUpperCase(Locale.getDefault());
         header.title = entry.title == null ? "" : entry.title.trim();
         header.slot = 0;
-        header.slots = header.title.length() > 0 ? 3 : 1;
+        header.titleLines = wrapTitle(header.title);
+        int extra = header.titleLines.size() - 1;
+        header.slots = header.title.length() > 0 ? 3 + (int) Math.ceil(extra * TITLE_LINE_SLOTS) : 1;
         page.pieces.add(header);
         slot = header.slots;
 

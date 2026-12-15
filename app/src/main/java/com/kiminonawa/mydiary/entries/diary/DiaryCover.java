@@ -151,8 +151,40 @@ public class DiaryCover implements View.OnClickListener {
     }
 
     public void setTitle(String title) {
+        //A long title is never cut with "...": it goes on in more lines, and if it is very long the letters get smaller
+        if (titleSize == 0) {
+            titleSize = TV_title.getTextSize();
+            TV_title.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                    fitTitle();
+                }
+            });
+        }
+        TV_title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, titleSize);
         TV_title.setText(title == null ? "" : title.trim());
         TV_title.setVisibility(TV_title.getText().length() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    //The size of the letters of the title when it is short
+    private float titleSize = 0;
+
+    private void fitTitle() {
+        if (TV_title.getLayout() == null || TV_title.getLineCount() <= 4) {
+            return;
+        }
+        float smallest = 17 * context.getResources().getDisplayMetrics().density;
+        float size = TV_title.getTextSize();
+        if (size <= smallest) {
+            return;
+        }
+        final float smaller = Math.max(smallest, size * 0.88f);
+        TV_title.post(new Runnable() {
+            @Override
+            public void run() {
+                TV_title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, smaller);
+            }
+        });
     }
 
     /**

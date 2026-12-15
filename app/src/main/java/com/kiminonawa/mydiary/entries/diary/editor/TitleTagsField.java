@@ -24,6 +24,9 @@ public class TitleTagsField {
     public TitleTagsField(View rootView, final DiaryCover cover, int lineColor) {
         title = (EditText) rootView.findViewById(R.id.EDT_diary_title);
         tags = (EditText) rootView.findViewById(R.id.EDT_diary_tags);
+        //A long title goes on in the next line (it is never cut), but Enter still does not make a new line
+        title.setHorizontallyScrolling(false);
+        title.setMaxLines(Integer.MAX_VALUE);
         title.getBackground().mutate().setColorFilter(com.kiminonawa.mydiary.shared.EsotericStyle.isOn() ? com.kiminonawa.mydiary.shared.EsotericStyle.BLOOD : lineColor,
                 PorterDuff.Mode.SRC_ATOP);
         //The cover shows the title while it is written
